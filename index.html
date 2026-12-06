@@ -1091,6 +1091,66 @@ document.querySelectorAll("[data-leg]").forEach(b=>b.addEventListener("click",()
 $("ts-lxc").addEventListener("click",()=>lmod.classList.remove("ts-open"));
 lmod.addEventListener("click",e=>{if(e.target===lmod)lmod.classList.remove("ts-open")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){amod.classList.remove("ts-open");lmod.classList.remove("ts-open");setMenu(false)}});
+
+// Sync exact same LAUNCH30 prices + green Google Sign-In inside Live App (#root)
+const ROOT_PLANS=[
+  {key:"starter",orig:"7.14",disc:"5.00",oldNums:["29","24","39"]},
+  {key:"professional",orig:"14.29",disc:"10.00",oldNums:["79","65","109"]},
+  {key:"business",orig:"35.71",disc:"25.00",oldNums:["199","159","269"]}
+];
+let rootSelectedPlan="professional";
+function syncLiveAppPricing(){
+  if(!document.documentElement.classList.contains("ts-mode-app"))return;
+  const rootEl=$("root");if(!rootEl)return;
+  const txt=rootEl.innerText||"";
+  let sym="$",code="USD";
+  if(txt.includes("/mo GBP")||txt.includes("£")){sym="£";code="GBP"}
+  else if(txt.includes("/mo CAD")){sym="$";code="CAD"}
+  ROOT_PLANS.forEach(p=>{
+    rootEl.querySelectorAll("h1,h2,h3,h4,h5,div,span,p").forEach(el=>{
+      if(el.children.length===0&&el.textContent.trim().toLowerCase()===p.key){
+        let card=el.parentElement;
+        for(let i=0;i<5;i++){if(card&&card.querySelector("button"))break;if(card&&card.parentElement)card=card.parentElement}
+        if(!card)return;
+        card.querySelectorAll("div,p,span,h2,h3,h4").forEach(pe=>{
+          const pt=pe.textContent.trim();
+          const isOld=(pt.includes("/mo")||pt.includes("$")||pt.includes("£"))&&p.oldNums.some(n=>pt.includes(n))&&pt.length<40;
+          const already=pe.getAttribute("data-ts-rp");
+          if((isOld&&!already)||(already&&already!==code)){
+            pe.setAttribute("data-ts-rp",code);
+            pe.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;margin:6px 0"><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center"><span style="text-decoration:line-through;color:#71717A;font-size:18px;font-weight:600">'+sym+p.orig+'</span><span style="color:#10B981;font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums">'+sym+p.disc+'</span><span style="color:#A1A1AA;font-size:14px;font-weight:600">/mo '+code+'</span></div><span style="margin-top:6px;background:rgba(16,185,129,.18);color:#34D399;border:1px solid rgba(16,185,129,.45);font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:9999px">30% OFF WITH LAUNCH30</span></div>';
+          }
+        });
+        const btn=card.querySelector("button");
+        if(btn&&!btn.getAttribute("data-ts-rbtn")){
+          btn.setAttribute("data-ts-rbtn",p.key);
+          btn.addEventListener("click",()=>{
+            rootSelectedPlan=p.key;
+            rootEl.querySelectorAll("[data-ts-rbtn]").forEach(b=>{b.style.backgroundColor="";b.style.color="";b.style.boxShadow=""});
+            btn.style.backgroundColor="#10B981";btn.style.color="#FFFFFF";btn.style.boxShadow="0 0 22px rgba(16,185,129,.55)";
+          });
+        }
+      }
+    });
+  });
+  // Inject green Google Sign-In inside Live App modal if opened
+  const emIn=rootEl.querySelector('input[type="email"],input[name="email"]');
+  const subBtn=Array.from(rootEl.querySelectorAll("button")).find(b=>(b.textContent||"").trim().toLowerCase().includes("sign in")||(b.textContent||"").trim().toLowerCase().includes("continue"));
+  if(emIn&&subBtn&&!$("ts-root-gbtn")){
+    const wrap=document.createElement("div");wrap.id="ts-root-gbtn";wrap.style.cssText="width:100%;margin-bottom:16px";
+    const gb=document.createElement("button");gb.type="button";gb.textContent="Continue with Google";
+    gb.style.cssText="width:100%;padding:12px;border-radius:10px;background:#10B981;color:#FFFFFF;font-weight:800;font-size:15px;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.4)";
+    gb.addEventListener("click",async ev=>{
+      ev.preventDefault();
+      try{
+        const res=await signInWithPopup(auth,provider),em=(res.user&&res.user.email||"").trim();
+        if(em){try{if((await railwaySignIn(em)).found)return}catch(e){}goStripe(rootSelectedPlan,em)}
+      }catch(err){alert("Error: "+err.message)}
+    });
+    wrap.appendChild(gb);emIn.parentNode.insertBefore(wrap,emIn);
+  }
+}
+setInterval(syncLiveAppPricing,400);
 renderPrice();
 </script>
 </body>
