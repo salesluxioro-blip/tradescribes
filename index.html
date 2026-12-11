@@ -31,7 +31,7 @@ fbq('init','2448286918930644');fbq('track','PageView');
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-<!-- Existing React App Bundle (Preserved for Signed-In Dashboard, Billing & Magic Links) -->
+<!-- Existing React App Bundle (Preserved for Live Demo Workspace, Signed-In Dashboard, Billing & Magic Links) -->
 <script type="module" crossorigin src="/assets/index-DvK3ykwq.js"></script>
 <link rel="stylesheet" crossorigin href="/assets/index-BiKMcGoC.css" />
 <script>
@@ -41,11 +41,13 @@ fbq('init','2448286918930644');fbq('track','PageView');
 html.ts-mode-marketing #root{display:none!important}
 html.ts-mode-app #ts-marketing-root{display:none!important}
 html.ts-mode-marketing,html.ts-mode-marketing body{margin:0!important;padding:0!important;background:#FFF!important;color:#0F172A!important;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important;font-size:16px!important;line-height:1.6!important;-webkit-font-smoothing:antialiased;overflow-x:hidden!important;scroll-behavior:smooth}
+/* Floating Return Pill when visitor explores the live web app demo */
 #ts-back-landing{display:none;position:fixed;bottom:20px;left:20px;z-index:99999;align-items:center;gap:8px;padding:10px 16px;border-radius:9999px;background:#0A0F1C;color:#FFF;border:1px solid #334155;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #ts-back-landing:hover{background:#0066FF;border-color:#0066FF}
 html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 
 #ts-marketing-root{--navy:#0A0F1C;--navy2:#111827;--nborder:#1E293B;--slate:#F8FAFC;--border:#E2E8F0;--text:#0F172A;--muted:#475569;--blue:#0066FF;--blueH:#0052CC;--green:#10B981;--greenH:#059669;--sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);--md:0 6px 20px -4px rgba(15,23,42,.08);position:relative;width:100%;min-height:100vh;overflow-x:clip;background:#FFF;color:var(--text)}
+/* Zero-specificity scoped resets so button/link classes ALWAYS win cleanly */
 :where(#ts-marketing-root) *,:where(#ts-marketing-root) *::before,:where(#ts-marketing-root) *::after{box-sizing:border-box}
 :where(#ts-marketing-root) h1,:where(#ts-marketing-root) h2,:where(#ts-marketing-root) h3,:where(#ts-marketing-root) h4{font-family:'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:-.025em;margin:0;line-height:1.15}
 :where(#ts-marketing-root) p{margin:0}
@@ -84,8 +86,12 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-ghost{font-size:14px;font-weight:600;color:#E2E8F0;padding:9px 14px;border-radius:10px;transition:all .18s}
 .ts-ghost:hover{background:rgba(255,255,255,.1);color:#FFF}
 .ts-nav.ts-light .ts-ghost{color:#334155}.ts-nav.ts-light .ts-ghost:hover{background:#F1F5F9;color:#0F172A}
+.ts-demo-nav{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#34D399;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35)!important;padding:8px 13px;border-radius:10px;transition:all .18s}
+.ts-demo-nav:hover{background:rgba(16,185,129,.22);color:#6EE7B7}
+.ts-nav.ts-light .ts-demo-nav{color:#047857;background:#ECFDF5;border-color:#A7F3D0!important}
+.ts-nav.ts-light .ts-demo-nav:hover{background:#D1FAE5}
 
-/* High-Contrast Buttons */
+/* High-Contrast Buttons (Bulletproof Visibility & Tactile Feedback) */
 .ts-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;border-radius:11px;padding:12px 22px;transition:all .2s cubic-bezier(.16,1,.3,1);white-space:nowrap;cursor:pointer}
 .ts-btn-p{background-color:#0066FF!important;color:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,102,255,.28),inset 0 1px 0 rgba(255,255,255,.2)}
 .ts-btn-p:hover{background-color:#0052CC!important;transform:translateY(-1px);box-shadow:0 12px 28px -6px rgba(0,102,255,.45)}
@@ -122,11 +128,15 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-hctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .ts-htrust{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#94A3B8;line-height:1.5;margin-bottom:24px}
 .ts-htrust svg{color:#10B981;flex-shrink:0}
+/* Floating KPI Proof Bar & Upfront Google Rating Pill in Hero */
+.ts-hrate{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid #1E293B;margin-bottom:20px;transition:all .18s}
+.ts-hrate:hover{background:rgba(255,255,255,.1);border-color:#334155}
+.ts-hrate-g{width:24px;height:24px;border-radius:7px;background:#FFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .ts-hkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;padding-top:20px;border-top:1px solid #1E293B}
 .ts-hkpi-v{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#FFF}
 .ts-hkpi-l{font-size:12px;color:#94A3B8;margin-top:2px}
 
-/* Hero Interactive Simulator */
+/* Hero Interactive Multi-Doc & Multi-Trade Simulator */
 .ts-shell{background:linear-gradient(180deg,#131C31 0%,#0E1526 100%);border:1px solid #24324B;border-radius:20px;padding:18px;box-shadow:0 36px 72px -18px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08)}
 .ts-dtabs{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .ts-dtab{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;color:#94A3B8;background:rgba(255,255,255,.05);border:1px solid #1E293B!important;transition:all .18s}
@@ -154,6 +164,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-trygo:hover{background:#059669!important}
 .ts-trymic{width:42px;height:42px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid #334155!important;color:#E2E8F0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .ts-trymic.ts-rec{background:#DC2626!important;border-color:#EF4444!important;color:#FFF!important;animation:ts-pul 1.2s infinite}
+/* Output Switcher (Invoice / Quote / Contract) */
 .ts-outbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 11px;flex-wrap:wrap}
 .ts-cpill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:9999px;background:rgba(0,102,255,.16);border:1px solid rgba(59,130,246,.35);color:#93C5FD;font-size:11.5px;font-weight:700}
 .ts-docsw{display:inline-flex;gap:4px;background:#090F1D;border:1px solid #1E293B;border-radius:8px;padding:3px}
@@ -173,12 +184,41 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 @media(max-width:960px){.ts-hero{padding:44px 0 62px}.ts-hero-in{grid-template-columns:1fr;gap:36px}.ts-hsub{font-size:16.5px}}
 @media(max-width:640px){.ts-hctas{flex-direction:column;align-items:stretch}.ts-hctas .ts-btn{width:100%;min-height:50px}.ts-shell{padding:12px}.ts-inv{padding:14px}}
 
-/* 4. Trust Strip & Trial Signup Banner */
+/* 4A. Upfront Social Proof & Verified Google Reviews Carousel */
+.ts-spsec{background:#FFF;border-bottom:1px solid var(--border);padding:56px 0 48px}
+.ts-sp-h2{text-align:center;font-size:clamp(1.5rem,2.7vw,2.15rem);font-weight:800;color:var(--navy);max-width:780px;margin:0 auto 34px;line-height:1.25}
+.ts-sp-h2 span{color:var(--blue)}
+.ts-sp-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:center}
+.ts-sp-sum{text-align:center;padding:22px 16px;background:var(--slate);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ts-gstars{display:inline-flex;gap:3px;align-items:center}
+.ts-gbox{width:20px;height:20px;border-radius:4px;background:#10B981;color:#FFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ts-gstars-lg .ts-gbox{width:28px;height:28px;border-radius:6px;box-shadow:0 2px 6px rgba(16,185,129,.28)}
+.ts-sp-gpill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;background:#FFF;border:1px solid #E2E8F0;font-size:12px;font-weight:700;color:#0F172A;margin-top:2px}
+.ts-sp-car{display:flex;align-items:center;gap:12px;min-width:0}
+.ts-sp-nav{width:38px;height:38px;border-radius:9999px;background:#FFF!important;border:1.5px solid #CBD5E1!important;color:#334155!important;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--sm);transition:all .18s}
+.ts-sp-nav:hover{border-color:#0066FF!important;color:#0066FF!important;background:#EFF6FF!important}
+.ts-sp-grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-width:0}
+.ts-sp-card{background:#FFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:var(--sm);transition:border-color .2s,box-shadow .2s,transform .2s;min-height:178px}
+.ts-sp-card:hover{border-color:#CBD5E1;box-shadow:var(--md);transform:translateY(-2px)}
+.ts-sp-ctop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ts-sp-ver{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;padding:2px 7px;border-radius:9999px}
+.ts-sp-dots{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px}
+.ts-sp-dot{width:8px;height:8px;border-radius:9999px;background:#CBD5E1!important;transition:all .2s}
+.ts-sp-dot.ts-on{width:22px;background:#0066FF!important}
+.ts-sp-stats{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:var(--slate);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.ts-sp-stat{text-align:center;padding:4px 8px}
+.ts-sp-stat+.ts-sp-stat{border-left:1px solid #E2E8F0}
+@media(max-width:1024px){.ts-sp-row{grid-template-columns:1fr}.ts-sp-sum{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 20px;padding:16px}}
+@media(max-width:780px){.ts-sp-grid{grid-template-columns:1fr}.ts-sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ts-sp-stat+.ts-sp-stat{border-left:none}}
+
+/* 4. Trust Strip */
 .ts-strip{background:var(--slate);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 0}
 .ts-strip-lbl{text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#64748B;margin-bottom:18px}
 .ts-badges{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px}
 .ts-tbadge{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;background:#FFF;border:1px solid #E2E8F0;border-radius:9999px;font-size:14px;font-weight:600;color:#334155;box-shadow:var(--sm);transition:all .2s}
 .ts-tbadge:hover{border-color:#CBD5E1;color:#0F172A;transform:translateY(-1px)}.ts-tbadge svg{width:17px;height:17px;color:#475569;flex-shrink:0}
+
+/* Live App Try Banner (Helps new visitors immediately explore Writer, Invoice, Reviews, CRM) */
 .ts-trybanner{margin-top:26px;background:#FFF;border:1px solid #DBEAFE;border-radius:14px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--sm)}
 
 /* Shared Sections */
@@ -238,7 +278,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-snum{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--navy);color:#FFF;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin-bottom:18px;box-shadow:0 6px 16px rgba(10,15,28,.16)}
 @media(max-width:860px){.ts-steps{grid-template-columns:1fr;gap:18px}.ts-steps::before{display:none}}
 
-/* 8. Transparent Pricing */
+/* 8. Transparent Pricing (Crisp Medium USD/CAD/GBP + Active Plan Green Highlight) */
 .ts-pctrl{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:44px}
 .ts-seg{display:inline-flex;align-items:center;gap:6px;background:#FFF;border:1.5px solid #CBD5E1;border-radius:14px;padding:5px;box-shadow:var(--sm)}
 .ts-tbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;font-size:14.5px;font-weight:700;color:#475569;transition:all .18s}
@@ -304,14 +344,30 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-mstick{display:none}
 @media(max-width:768px){.ts-mstick{position:fixed;left:0;right:0;bottom:0;z-index:48;background:rgba(10,15,28,.95);backdrop-filter:blur(14px);border-top:1px solid #1E293B;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .28s cubic-bezier(.16,1,.3,1);box-shadow:0 -10px 30px rgba(0,0,0,.3)}.ts-mstick.ts-show{transform:none}.ts-foot{padding-bottom:92px}}
 
-/* Auth & Legal Modal */
+/* Auth & Legal Modal (Crisp Green Google Sign-In Button + Blue Email CTA) */
 .ts-mbk{position:fixed;inset:0;z-index:100;background:rgba(10,15,28,.75);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
 .ts-mbk.ts-open{display:flex}
-.ts-mod{background:#FFF;color:#0F172A;width:100%;max-width:445px;border-radius:18px;border:1px solid #E2E8F0;box-shadow:0 32px 64px -16px rgba(10,15,28,.5);padding:28px 26px;position:relative;animation:ts-min .2s ease}
+.ts-mod{background:#FFF;color:#0F172A;width:100%;max-width:470px;max-height:92vh;overflow-y:auto;border-radius:18px;border:1px solid #E2E8F0;box-shadow:0 32px 64px -16px rgba(10,15,28,.5);padding:26px 24px;position:relative;animation:ts-min .2s ease}
 @keyframes ts-min{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .ts-mx{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#475569;background:#F1F5F9}
 .ts-mx:hover{background:#E2E8F0;color:#0F172A}
-.ts-mpbox{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:12px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}
+.ts-mpick{margin:14px 0 16px}
+.ts-mphead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.ts-mpcur{display:inline-flex;gap:3px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:8px;padding:2px}
+.ts-mcbtn{padding:4px 9px;border-radius:6px;font-size:12px;font-weight:700;color:#475569;transition:all .15s}
+.ts-mcbtn:hover{color:#0F172A}
+.ts-mcbtn.ts-on{background-color:#0066FF!important;color:#FFFFFF!important}
+.ts-mplist{display:flex;flex-direction:column;gap:8px}
+.ts-mpopt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;background-color:#F8FAFC!important;border:1.5px solid #CBD5E1!important;text-align:left;transition:all .16s;cursor:pointer}
+.ts-mpopt:hover{border-color:#0066FF!important;background-color:#EFF6FF!important}
+.ts-mpopt.ts-on{background-color:#ECFDF5!important;border:2px solid #10B981!important;box-shadow:0 4px 14px rgba(16,185,129,.22)}
+.ts-mpleft{display:flex;align-items:center;gap:10px;min-width:0}
+.ts-mprad{width:20px;height:20px;border-radius:9999px;border:2px solid #94A3B8;background:#FFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:transparent;transition:all .16s}
+.ts-mpopt.ts-on .ts-mprad{border-color:#10B981;background:#10B981;color:#FFF}
+.ts-mppop{display:inline-flex;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#DBEAFE;color:#0052CC;padding:2px 6px;border-radius:9999px;margin-left:6px;vertical-align:middle}
+.ts-mpopt.ts-on .ts-mppop{background:#10B981;color:#FFF}
+.ts-mpnote{margin-top:8px;font-size:12px;font-weight:600;color:#059669;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:6px 10px;text-align:center}
+.ts-mpick.ts-need .ts-mpopt{border-color:#F87171!important}
 .ts-gbtn{width:100%;min-height:50px;padding:12px 18px;border-radius:11px;background-color:#10B981!important;color:#FFFFFF!important;font-size:15.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 6px 20px -4px rgba(16,185,129,.45);transition:all .18s;cursor:pointer}
 .ts-gbtn:hover{background-color:#059669!important;transform:translateY(-1px);box-shadow:0 10px 26px -4px rgba(16,185,129,.55)}
 .ts-gico{width:26px;height:26px;border-radius:7px;background:#FFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -365,7 +421,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
     </nav>
     <div class="ts-acts">
       <button type="button" class="ts-ghost" data-act="login">Log In</button>
-      <button type="button" class="ts-btn ts-btn-p" data-act="trial" data-plan="professional">Start Free Trial</button>
+      <button type="button" class="ts-btn ts-btn-p" data-act="trial">Start Free Trial</button>
     </div>
     <button type="button" class="ts-mtog" id="ts-mtog" aria-label="Toggle Menu" aria-expanded="false">
       <svg id="ts-im" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
@@ -379,7 +435,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   <a href="#pricing" class="ts-mlk">Pricing</a>
   <a href="#faq" class="ts-mlk">FAQ</a>
   <div class="ts-mcta">
-    <button type="button" class="ts-btn ts-btn-green" data-act="trial" data-plan="professional">Start 7-Day Free Trial</button>
+    <button type="button" class="ts-btn ts-btn-green" data-act="trial">Start 7-Day Free Trial</button>
     <button type="button" class="ts-btn ts-btn-o" data-act="login">Log In to Account</button>
   </div>
 </div>
@@ -395,7 +451,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
       <h1 class="ts-h1">Speak the Job.<br /><span>Send the Invoice in 30 Seconds.</span></h1>
       <p class="ts-hsub">Stop wasting your evenings on paperwork. Record a quick voice note from your truck, and TradeScribe instantly generates itemized quotes, professional invoices, and client contracts.</p>
       <div class="ts-hctas">
-        <button type="button" class="ts-btn ts-btn-p ts-btn-lg" data-act="trial" data-plan="professional">
+        <button type="button" class="ts-btn ts-btn-p ts-btn-lg" data-act="trial">
           <span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg>
         </button>
         <a href="#how-it-works" class="ts-btn ts-btn-g ts-btn-lg">
@@ -407,6 +463,11 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
         <svg width="16" height="16"><use href="#ic-chk"/></svg>
         <span>7-day free trial &middot; Cancel anytime &middot; Built for North American trades (GST/HST &amp; US sales tax ready).</span>
       </div>
+      <a href="#reviews" class="ts-hrate" aria-label="4.9 out of 5 customer rating">
+        <span class="ts-hrate-g"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></span>
+        <span style="display:inline-flex;gap:2px;color:#F59E0B"><svg width="13" height="13"><use href="#ic-star"/></svg><svg width="13" height="13"><use href="#ic-star"/></svg><svg width="13" height="13"><use href="#ic-star"/></svg><svg width="13" height="13"><use href="#ic-star"/></svg><svg width="13" height="13"><use href="#ic-star"/></svg></span>
+        <span style="font-size:13px;color:#E2E8F0"><strong style="color:#FFF" class="ts-tab">4.9/5</strong> &middot; Rated by 1,500+ trade pros</span>
+      </a>
       <div class="ts-hkpis">
         <div><div class="ts-hkpi-v ts-tab">30 sec</div><div class="ts-hkpi-l">Voice note to PDF</div></div>
         <div><div class="ts-hkpi-v ts-tab" style="color:#34D399">3x Faster</div><div class="ts-hkpi-l">Invoice payments</div></div>
@@ -471,7 +532,62 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   </div>
 </section>
 
-<!-- 4. TRADE SPECIALTY TRUST STRIP + TRIAL SIGNUP BANNER -->
+<!-- 4A. UPFRONT SOCIAL PROOF & GOOGLE REVIEWS CAROUSEL -->
+<section class="ts-spsec" id="reviews" aria-label="Customer Reviews">
+  <div class="ts-wrap">
+    <h2 class="ts-sp-h2">We&rsquo;ve Helped <span class="ts-tab">24,800+</span> Trade Contractors Quote, Invoice &amp; Get Paid Faster</h2>
+    <div class="ts-sp-row">
+      <div class="ts-sp-sum">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:#0A0F1C">Excellent</div>
+        <div class="ts-gstars ts-gstars-lg" aria-label="5 out of 5 stars">
+          <span class="ts-gbox"><svg width="15" height="15"><use href="#ic-star"/></svg></span>
+          <span class="ts-gbox"><svg width="15" height="15"><use href="#ic-star"/></svg></span>
+          <span class="ts-gbox"><svg width="15" height="15"><use href="#ic-star"/></svg></span>
+          <span class="ts-gbox"><svg width="15" height="15"><use href="#ic-star"/></svg></span>
+          <span class="ts-gbox"><svg width="15" height="15"><use href="#ic-star"/></svg></span>
+        </div>
+        <div class="ts-sp-gpill">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span>Google Reviews</span>
+        </div>
+        <div style="font-size:13px;color:#475569;line-height:1.45"><strong style="color:#0F172A" class="ts-tab">4.9 out of 5</strong> &mdash; based on <strong style="color:#0F172A" class="ts-tab">1,526</strong> reviews</div>
+        <a href="#testimonials" style="font-size:13px;font-weight:700;color:#0066FF">See contractor stories &rarr;</a>
+      </div>
+
+      <div class="ts-sp-car">
+        <button type="button" class="ts-sp-nav" id="ts-sp-prev" aria-label="Previous reviews">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="ts-sp-grid" id="ts-sp-grid" aria-live="polite"></div>
+        <button type="button" class="ts-sp-nav" id="ts-sp-next" aria-label="Next reviews">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ts-sp-dots" id="ts-sp-dots" aria-label="Review pages"></div>
+
+    <div class="ts-sp-stats">
+      <div class="ts-sp-stat">
+        <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0A0F1C">4.9 / 5</div>
+        <div style="font-size:12.5px;color:#64748B;font-weight:600">Google Verified Rating</div>
+      </div>
+      <div class="ts-sp-stat">
+        <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0066FF">185,000+</div>
+        <div style="font-size:12.5px;color:#64748B;font-weight:600">Quotes &amp; Invoices Sent</div>
+      </div>
+      <div class="ts-sp-stat">
+        <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#059669">3x Faster</div>
+        <div style="font-size:12.5px;color:#64748B;font-weight:600">Average Stripe Payout</div>
+      </div>
+      <div class="ts-sp-stat">
+        <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0A0F1C">US &middot; CA &middot; UK</div>
+        <div style="font-size:12.5px;color:#64748B;font-weight:600">GST/HST &amp; Sales Tax Ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRADE SPECIALTY TRUST STRIP + LIVE WORKSPACE LAUNCHER -->
 <section class="ts-strip" aria-label="Supported Trades">
   <div class="ts-wrap">
     <p class="ts-strip-lbl">Built for busy crews across every trade</p>
@@ -489,7 +605,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
         <strong style="font-size:15.5px;color:#0A0F1C">First time visiting TradeScribe?</strong>
         <span style="font-size:14.5px;color:#475569;margin-left:6px">Sign up in seconds to start your 7-day free trial and unlock our AI Writer, Invoice Builder, Google Review Responder &amp; CRM.</span>
       </div>
-      <button type="button" class="ts-btn ts-btn-green" style="padding:10px 18px;font-size:14px" data-act="trial" data-plan="professional">Sign Up for Free Trial &rarr;</button>
+      <button type="button" class="ts-btn ts-btn-green" style="padding:10px 18px;font-size:14px" data-act="trial">Sign Up for Free Trial &rarr;</button>
     </div>
   </div>
 </section>
@@ -550,7 +666,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#A7F3D0">Estimated Time Value Reclaimed / Yr</div>
             <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:31px;font-weight:800;color:#34D399" id="ts-ra">$35,880</div>
           </div>
-          <button type="button" class="ts-btn ts-btn-green" data-act="trial" data-plan="professional">Claim Free Trial</button>
+          <button type="button" class="ts-btn ts-btn-green" data-act="trial">Claim Free Trial</button>
         </div>
       </div>
     </div>
@@ -731,7 +847,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 </section>
 
 <!-- 9. CONTRACTOR TESTIMONIALS -->
-<section class="ts-sec ts-sw">
+<section class="ts-sec ts-sw" id="testimonials">
   <div class="ts-wrap">
     <div class="ts-sh ts-rev">
       <span class="ts-eye">Trusted In The Field</span>
@@ -806,7 +922,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
         <h2 style="font-size:clamp(1.85rem,3.5vw,2.7rem);font-weight:800;color:#FFF;margin-bottom:14px">Get Your Evenings Back. Start Your Free Trial Today.</h2>
         <p style="font-size:17px;color:#94A3B8;margin-bottom:28px">Turn 20-second voice notes into signed contracts and paid invoices—without touching a spreadsheet.</p>
         <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
-          <button type="button" class="ts-btn ts-btn-green ts-btn-lg" data-act="trial" data-plan="professional"><span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg></button>
+          <button type="button" class="ts-btn ts-btn-green ts-btn-lg" data-act="trial"><span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg></button>
           <button type="button" class="ts-btn ts-btn-g ts-btn-lg" data-act="login">Log In to Account</button>
         </div>
         <div style="margin-top:16px;font-size:13.5px;color:#94A3B8">Use code <strong style="color:#FFF">LAUNCH30</strong> for 30% off &middot; Cancel anytime</div>
@@ -830,7 +946,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
       </div>
       <div>
         <h4 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:13px">Support</h4>
-        <ul class="ts-flist"><li><a href="mailto:hello@tradescribes.co" class="ts-flk">hello@tradescribes.co</a></li><li><button type="button" class="ts-flk" data-act="login">Customer Log In</button></li><li><button type="button" class="ts-flk" data-act="trial" data-plan="professional">Start Free Trial</button></li><li><button type="button" class="ts-flk" data-act="login">Access Workspace</button></li></ul>
+        <ul class="ts-flist"><li><a href="mailto:hello@tradescribes.co" class="ts-flk">hello@tradescribes.co</a></li><li><button type="button" class="ts-flk" data-act="login">Customer Log In</button></li><li><button type="button" class="ts-flk" data-act="trial">Start Free Trial</button></li><li><button type="button" class="ts-flk" data-act="login">Access Workspace</button></li></ul>
       </div>
       <div>
         <h4 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:13px">Legal</h4>
@@ -847,7 +963,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 <!-- MOBILE STICKY CONVERSION BAR -->
 <div class="ts-mstick" id="ts-mstick" aria-label="Quick Trial Bar">
   <div><div style="font-size:13px;font-weight:800;color:#FFF">7-Day Free Trial</div><div style="font-size:11.5px;color:#94A3B8">Code <strong style="color:#34D399">LAUNCH30</strong> &middot; 30% off</div></div>
-  <button type="button" class="ts-btn ts-btn-green" style="padding:11px 16px;font-size:14px" data-act="trial" data-plan="professional">Start Free Trial &rarr;</button>
+  <button type="button" class="ts-btn ts-btn-green" style="padding:11px 16px;font-size:14px" data-act="trial">Start Free Trial &rarr;</button>
 </div>
 
 <!-- AUTH / CHECKOUT MODAL -->
@@ -856,9 +972,57 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
     <button type="button" class="ts-mx" id="ts-mxc" aria-label="Close"><svg width="16" height="16"><use href="#ic-x"/></svg></button>
     <h3 style="font-size:22px;font-weight:800;color:#0A0F1C;margin-bottom:5px" id="ts-mh">Start Your 7-Day Free Trial</h3>
     <p style="font-size:14.5px;color:#475569" id="ts-ms">Sign in with Google or your business email to activate your account.</p>
-    <div class="ts-mpbox" id="ts-mpbox">
-      <div><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:#64748B">Selected Plan</div><div style="font-size:15.5px;font-weight:800;color:#0F172A" id="ts-mpn">Professional Plan</div></div>
-      <div style="text-align:right"><div class="ts-tab" style="font-size:16.5px;font-weight:800;color:#059669" id="ts-mpp">$10.00/mo USD</div><div style="font-size:11.5px;color:#64748B">Code LAUNCH30 applied</div></div>
+    <div class="ts-mpick" id="ts-mpick">
+      <div class="ts-mphead">
+        <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#334155">1. Choose Your Plan</span>
+        <div class="ts-mpcur" role="group" aria-label="Currency">
+          <button type="button" class="ts-mcbtn ts-on" data-cur="USD">USD $</button>
+          <button type="button" class="ts-mcbtn" data-cur="CAD">CAD $</button>
+          <button type="button" class="ts-mcbtn" data-cur="GBP">GBP &pound;</button>
+        </div>
+      </div>
+      <div class="ts-mplist" role="radiogroup" aria-label="Select Plan">
+        <button type="button" class="ts-mpopt" data-mplan="starter" role="radio" aria-checked="false">
+          <div class="ts-mpleft">
+            <span class="ts-mprad"><svg width="12" height="12"><use href="#ic-chk"/></svg></span>
+            <div>
+              <div style="font-size:14.5px;font-weight:800;color:#0F172A">Starter</div>
+              <div style="font-size:12px;color:#64748B">10 AI docs/mo &middot; Solo pros</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <span class="ts-tab" style="font-size:12px;color:#94A3B8;text-decoration:line-through;margin-right:4px" data-mstr="starter">$7.14</span>
+            <strong class="ts-tab" style="font-size:15.5px;color:#059669" data-mpr="starter">$5.00</strong><span style="font-size:11.5px;color:#64748B" data-mper="starter">/mo</span>
+          </div>
+        </button>
+        <button type="button" class="ts-mpopt" data-mplan="professional" role="radio" aria-checked="false">
+          <div class="ts-mpleft">
+            <span class="ts-mprad"><svg width="12" height="12"><use href="#ic-chk"/></svg></span>
+            <div>
+              <div style="font-size:14.5px;font-weight:800;color:#0F172A">Professional<span class="ts-mppop">Popular</span></div>
+              <div style="font-size:12px;color:#64748B">Unlimited quotes, invoices &amp; CRM</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <span class="ts-tab" style="font-size:12px;color:#94A3B8;text-decoration:line-through;margin-right:4px" data-mstr="professional">$14.29</span>
+            <strong class="ts-tab" style="font-size:15.5px;color:#059669" data-mpr="professional">$10.00</strong><span style="font-size:11.5px;color:#64748B" data-mper="professional">/mo</span>
+          </div>
+        </button>
+        <button type="button" class="ts-mpopt" data-mplan="business" role="radio" aria-checked="false">
+          <div class="ts-mpleft">
+            <span class="ts-mprad"><svg width="12" height="12"><use href="#ic-chk"/></svg></span>
+            <div>
+              <div style="font-size:14.5px;font-weight:800;color:#0F172A">Business / Team</div>
+              <div style="font-size:12px;color:#64748B">Up to 5 crew members &amp; dispatch</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <span class="ts-tab" style="font-size:12px;color:#94A3B8;text-decoration:line-through;margin-right:4px" data-mstr="business">$35.71</span>
+            <strong class="ts-tab" style="font-size:15.5px;color:#059669" data-mpr="business">$25.00</strong><span style="font-size:11.5px;color:#64748B" data-mper="business">/mo</span>
+          </div>
+        </button>
+      </div>
+      <div class="ts-mpnote">7-day free trial &middot; Code <strong>LAUNCH30</strong> (30% off) applied automatically</div>
     </div>
     <div class="ts-mstat" id="ts-mst"></div>
     <button type="button" class="ts-gbtn" id="ts-gbtn">
@@ -903,15 +1067,30 @@ const PLANS={
   business:{name:"Business / Team Plan",om:35.71,pm:25,am:20}
 };
 const CUR={USD:"$",CAD:"$",GBP:"£"};
-let bill="monthly",cur="USD",mode="trial",plan="professional",docType="invoice";
+let bill="monthly",cur="USD",mode="trial",plan="",docType="invoice";
 const $=id=>document.getElementById(id),fmt=(v,c)=>CUR[c]+v.toFixed(2);
 
 function trackIC(k){try{if(typeof window.fbq==="function"){const p=PLANS[k]||PLANS.professional;window.fbq("track","InitiateCheckout",{value:bill==="annual"?p.am*12:p.pm,currency:cur,content_name:"TradeScribe "+p.name})}}catch(e){}}
 
+function syncModalPlanUI(){
+  const mpick=$("ts-mpick");
+  if(mpick)mpick.classList.remove("ts-need");
+  document.querySelectorAll("[data-mplan]").forEach(b=>{
+    const active=b.dataset.mplan===plan;
+    b.classList.toggle("ts-on",active);
+    b.setAttribute("aria-checked",active?"true":"false");
+  });
+  if(mode==="trial"){
+    const pl=PLANS[plan];
+    $("ts-glbl").textContent=pl?"Continue with Google — "+pl.name.replace(" Plan",""):"Continue with Google";
+    $("ts-esub").textContent=pl?"Start "+pl.name.replace(" Plan","")+" Free Trial →":"Choose a Plan Above to Continue";
+  }
+}
+
 function highlightSelectedPlan(k){
-  plan=k;
+  plan=k||"";
   document.querySelectorAll("[data-card]").forEach(card=>{
-    const active=card.dataset.card===k;
+    const active=!!plan&&card.dataset.card===plan;
     card.classList.toggle("ts-selected",active);
     const btn=card.querySelector(".ts-plan-btn");
     if(btn){
@@ -920,19 +1099,28 @@ function highlightSelectedPlan(k){
       else{btn.classList.add(card.classList.contains("ts-pop")?"ts-btn-p":"ts-btn-o");btn.textContent="Start 7-Day Free Trial"}
     }
   });
+  syncModalPlanUI();
 }
 
 function renderPrice(){
   Object.keys(PLANS).forEach(k=>{
     const p=PLANS[k],s=document.querySelector('[data-str="'+k+'"]'),a=document.querySelector('[data-pr="'+k+'"]'),per=document.querySelector('[data-per="'+k+'"]'),n=document.querySelector('[data-pn="'+k+'"]');
-    if(bill==="annual"){s.textContent=fmt(p.pm,cur);a.textContent=fmt(p.am,cur);per.textContent="/mo "+cur+" · annual";n.textContent="Save 20% annual + 30% LAUNCH30"}
-    else{s.textContent=fmt(p.om,cur);a.textContent=fmt(p.pm,cur);per.textContent="/mo "+cur;n.textContent="30% off with LAUNCH30"}
+    const ms=document.querySelector('[data-mstr="'+k+'"]'),ma=document.querySelector('[data-mpr="'+k+'"]'),mp=document.querySelector('[data-mper="'+k+'"]');
+    if(bill==="annual"){
+      s.textContent=fmt(p.pm,cur);a.textContent=fmt(p.am,cur);per.textContent="/mo "+cur+" · annual";n.textContent="Save 20% annual + 30% LAUNCH30";
+      if(ms)ms.textContent=fmt(p.pm,cur);if(ma)ma.textContent=fmt(p.am,cur);if(mp)mp.textContent="/mo "+cur;
+    }else{
+      s.textContent=fmt(p.om,cur);a.textContent=fmt(p.pm,cur);per.textContent="/mo "+cur;n.textContent="30% off with LAUNCH30";
+      if(ms)ms.textContent=fmt(p.om,cur);if(ma)ma.textContent=fmt(p.pm,cur);if(mp)mp.textContent="/mo "+cur;
+    }
   });
 }
 document.querySelectorAll("[data-bill]").forEach(b=>b.addEventListener("click",()=>{bill=b.dataset.bill;document.querySelectorAll("[data-bill]").forEach(x=>x.classList.remove("ts-on"));b.classList.add("ts-on");renderPrice()}));
-document.querySelectorAll("[data-cur]").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.cur;document.querySelectorAll("[data-cur]").forEach(x=>x.classList.remove("ts-on"));b.classList.add("ts-on");renderPrice()}));
+document.querySelectorAll("[data-cur]").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.cur;document.querySelectorAll("[data-cur]").forEach(x=>x.classList.toggle("ts-on",x.dataset.cur===cur));renderPrice()}));
+document.querySelectorAll("[data-mplan]").forEach(b=>b.addEventListener("click",()=>{highlightSelectedPlan(b.dataset.mplan);setStat("","")}));
 $("ts-bar-x").addEventListener("click",()=>$("ts-bar").classList.add("ts-hide"));
 
+// Clicking any pricing card selects it visually in green
 document.querySelectorAll("[data-card]").forEach(card=>card.addEventListener("click",e=>{if(!e.target.closest("button"))highlightSelectedPlan(card.dataset.card)}));
 
 // Scroll UI
@@ -956,7 +1144,7 @@ function setMenu(o){
 mtog.addEventListener("click",()=>setMenu(!mdraw.classList.contains("ts-open")));
 document.querySelectorAll(".ts-mlk").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 
-// Hero Interactive Simulator
+// Hero Interactive Simulator (3 Trades + Invoice/Quote/Contract Switcher + Live Mic/Text)
 const PRESETS={
   plumbing:{j:"Truck Voice Note · Job #1042",t:14,tr:"Replaced 50-gallon hot water tank for Mike, 3 hours labor plus copper fittings and shut-off valve. Apply standard tax.",num:"TS-1042",ti:"Hot Water Tank Replacement",c:"Mike Henderson",items:[{n:"50-Gal Commercial Hot Water Tank",s:"Supply & haul-away of old unit",a:795},{n:"Licensed Plumbing Labor",s:"3.0 hrs × $130.00/hr",a:390},{n:"Copper Fittings, Valves & Solder",s:'3/4" ball valve, flex lines, unions',a:135}]},
   electrical:{j:"Truck Voice Note · Job #1089",t:16,tr:"Upgraded 200-amp main breaker panel for Sarah Patel, 6 hours master electrician labor plus grounding rod and permit.",num:"TS-1089",ti:"200A Main Service Panel Upgrade",c:"Sarah Patel",items:[{n:"200A Copper Bus Panel & Breakers",s:"40-circuit load center + AFCI/GFCI",a:1180},{n:"Master Electrician Labor",s:"6.0 hrs × $145.00/hr",a:870},{n:"Grounding System & Permit",s:"Ground rods, #6 copper, inspection",a:350}]},
@@ -996,6 +1184,32 @@ $("ts-tryf").addEventListener("submit",e=>{e.preventDefault();parseCustom($("ts-
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){$("ts-lmic").addEventListener("click",()=>{try{const r=new SR();r.lang="en-US";$("ts-lmic").classList.add("ts-rec");r.onresult=e=>{const s=e.results[0][0].transcript;$("ts-tryin").value=s;parseCustom(s)};r.onend=r.onerror=()=>$("ts-lmic").classList.remove("ts-rec");r.start()}catch(e){$("ts-lmic").classList.remove("ts-rec")}})}else{$("ts-lmic").style.display="none"}
 
+// Upfront Verified Google Reviews Carousel
+const REVIEWS=[
+  {t:"Easy and seamless!",b:"I speak the parts and hours in my van and TradeScribe sends a clean itemized invoice before I pull out of the driveway.",n:"Diamond K.",r:"Plumbing Contractor · ON"},
+  {t:"Awesome service",b:"I made 2 mistakes setting up my GST tax rate and customer support fixed them in minutes—super responsive team.",n:"Jock Sampson",r:"HVAC Owner · BC"},
+  {t:"Paid on the spot",b:"Easy to navigate and fill out. Clients tap the Stripe link on their phone and pay by Apple Pay before my tools are packed.",n:"Michael R.",r:"Master Electrician · TX"},
+  {t:"Won 4 extra bids",b:"Homeowners hire the first contractor who sends a professional quote. Voice-to-PDF with e-sign closes jobs way faster.",n:"Carlos Morales",r:"Roofing & Repairs · FL"},
+  {t:"Works in noisy trucks",b:"Even with my diesel engine idling, it nails every copper fitting, shut-off valve, and labor hour with zero typing.",n:"Ryan Kowalski",r:"Mechanical Tech · OH"},
+  {t:"Built for whole crews",b:"All 4 of our field techs send voice notes from site and the office sees every signed contract and paid invoice live.",n:"Hannah Brooks",r:"General Contractor · UK"}
+];
+const G_ICON='<svg viewBox="0 0 24 24" width="12" height="12"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>';
+const G_STARS='<div class="ts-gstars" aria-label="5 stars">'+Array(5).fill('<span class="ts-gbox"><svg width="11" height="11"><use href="#ic-star"/></svg></span>').join("")+'</div>';
+let revPage=0;
+function revPerPage(){return innerWidth<=780?1:3}
+function renderReviews(){
+  const per=revPerPage(),pages=Math.ceil(REVIEWS.length/per);
+  if(revPage>=pages)revPage=0;
+  const slice=REVIEWS.slice(revPage*per,revPage*per+per);
+  $("ts-sp-grid").innerHTML=slice.map(rv=>'<article class="ts-sp-card"><div><div class="ts-sp-ctop">'+G_STARS+'<span class="ts-sp-ver">'+G_ICON+'<span>Verified</span></span></div><h3 style="font-size:15.5px;font-weight:800;color:#0A0F1C;margin:10px 0 6px">'+rv.t+'</h3><p style="font-size:13.5px;color:#475569;line-height:1.55">&ldquo;'+rv.b+'&rdquo;</p></div><div style="font-size:12.5px;color:#64748B;font-style:italic;border-top:1px solid #F1F5F9;padding-top:8px"><strong style="font-style:normal;color:#0F172A">'+rv.n+'</strong> &middot; '+rv.r+'</div></article>').join("");
+  $("ts-sp-dots").innerHTML=Array.from({length:pages},(_,i)=>'<button type="button" class="ts-sp-dot'+(i===revPage?' ts-on':'')+'" data-rpage="'+i+'" aria-label="Reviews page '+(i+1)+'"></button>').join("");
+  document.querySelectorAll("[data-rpage]").forEach(d=>d.addEventListener("click",()=>{revPage=+d.dataset.rpage;renderReviews()}));
+}
+$("ts-sp-prev").addEventListener("click",()=>{const pages=Math.ceil(REVIEWS.length/revPerPage());revPage=(revPage-1+pages)%pages;renderReviews()});
+$("ts-sp-next").addEventListener("click",()=>{const pages=Math.ceil(REVIEWS.length/revPerPage());revPage=(revPage+1)%pages;renderReviews()});
+addEventListener("resize",renderReviews);
+renderReviews();
+
 // ROI Calculator + Spotlight + Reveal + FAQ
 function calcROI(){const j=+$("ts-rj").value,r=+$("ts-rr").value,h=Math.round(j*.5*4.33);$("ts-rjv").textContent=j+" / week";$("ts-rrv").textContent="$"+r+" / hr";$("ts-rh").textContent=h+" hrs/mo";$("ts-ra").textContent="$"+(h*12*r).toLocaleString("en-US")}
 $("ts-rj").addEventListener("input",calcROI);$("ts-rr").addEventListener("input",calcROI);calcROI();
@@ -1014,16 +1228,35 @@ $("ts-back-landing").addEventListener("click",()=>{
 // Auth & Stripe Modal
 const amod=$("ts-amod"),mst=$("ts-mst"),ein=$("ts-ein"),esub=$("ts-esub"),gbtn=$("ts-gbtn");
 function setStat(t,m){mst.className="ts-mstat"+(m?" "+t:"");mst.textContent=m||""}
+function ensurePlanChosen(){
+  if(plan&&PLANS[plan])return true;
+  setStat("err","Please select a plan above (Starter, Professional, or Business) to continue.");
+  const mp=$("ts-mpick");if(mp){mp.classList.add("ts-need");mp.scrollIntoView({behavior:"smooth",block:"nearest"})}
+  return false;
+}
 function openMod(m,p){
-  setMenu(false);mode=m;if(p)highlightSelectedPlan(p);setStat("","");
-  const pl=PLANS[plan]||PLANS.professional,am=bill==="annual"?pl.am:pl.pm;
-  if(m==="login"){$("ts-mh").textContent="Log In to TradeScribe";$("ts-ms").textContent="Access your quotes, invoices, CRM, and billing portal.";$("ts-mpbox").style.display="none";$("ts-glbl").textContent="Sign in with Google";esub.textContent="Sign In with Email"}
-  else{$("ts-mh").textContent="Start Your 7-Day Free Trial";$("ts-ms").textContent="Create your account in seconds—cancel anytime during your trial.";$("ts-mpbox").style.display="flex";$("ts-mpn").textContent=pl.name;$("ts-mpp").textContent=fmt(am,cur)+"/mo "+cur;$("ts-glbl").textContent="Continue with Google";esub.textContent="Continue to 7-Day Free Trial"}
-  amod.classList.add("ts-open");setTimeout(()=>ein.focus(),90);
+  setMenu(false);mode=m;
+  if(p)highlightSelectedPlan(p);
+  setStat("","");gbtn.disabled=false;esub.disabled=false;
+  if(m==="login"){
+    $("ts-mh").textContent="Log In to TradeScribe";
+    $("ts-ms").textContent="Access your quotes, invoices, CRM, and billing portal.";
+    $("ts-mpick").style.display="none";
+    $("ts-glbl").textContent="Sign in with Google";
+    esub.textContent="Sign In with Email";
+  }else{
+    $("ts-mh").textContent="Start Your 7-Day Free Trial";
+    $("ts-ms").textContent="Choose your plan below, then sign up with Google or email.";
+    $("ts-mpick").style.display="block";
+    renderPrice();
+    syncModalPlanUI();
+  }
+  amod.classList.add("ts-open");
+  if(m==="login"||plan)setTimeout(()=>ein.focus(),90);
 }
 document.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.plan)highlightSelectedPlan(b.dataset.plan);
-  openMod(b.dataset.act,b.dataset.plan);
+  openMod(b.dataset.act,b.dataset.plan||"");
 }));
 $("ts-mxc").addEventListener("click",()=>amod.classList.remove("ts-open"));
 amod.addEventListener("click",e=>{if(e.target===amod)amod.classList.remove("ts-open")});
@@ -1039,26 +1272,31 @@ async function railwaySignIn(email){
 function goStripe(k,email){trackIC(k);const u=new URL(STRIPE[k]||STRIPE.professional);if(email)u.searchParams.set("prefilled_email",email);location.href=u.toString()}
 
 gbtn.addEventListener("click",async()=>{
+  if(mode==="trial"&&!ensurePlanChosen())return;
   setStat("","");gbtn.disabled=true;
   try{
     const res=await signInWithPopup(auth,provider),em=(res.user&&res.user.email||"").trim();
     if(mode==="login"&&em){
       setStat("info","Checking your TradeScribe account...");
       try{if((await railwaySignIn(em)).found)return}catch(e){}
-      setStat("info","No active subscription found. Redirecting to start your 7-day free trial...");
-      setTimeout(()=>goStripe(plan,em),600);return;
+      openMod("trial","");
+      ein.value=em;
+      setStat("info","No active subscription found for "+em+". Choose your plan above to start your 7-day free trial.");
+      return;
     }
     goStripe(plan,em);
   }catch(e){setStat("err",e.message||"Google sign-in cancelled.");gbtn.disabled=false}
 });
 
+esub.addEventListener("click",e=>{if(mode==="trial"&&!ensurePlanChosen())e.preventDefault()});
 $("ts-eform").addEventListener("submit",async e=>{
   e.preventDefault();const em=(ein.value||"").trim();
+  if(mode==="trial"&&!ensurePlanChosen())return;
   if(!em.includes("@")){setStat("err","Please enter a valid email address.");return}
   esub.disabled=true;setStat("","");
   if(mode==="login"){
     esub.textContent="Looking up account...";
-    try{const r=await railwaySignIn(em);if(!r.found){setStat("err","No active account found for "+em+". Click Start Free Trial.");esub.disabled=false;esub.textContent="Sign In with Email"}}
+    try{const r=await railwaySignIn(em);if(!r.found){openMod("trial","");ein.value=em;setStat("info","No active account found for "+em+". Choose your plan above to start your 7-day free trial.")}}
     catch(err){setStat("err",err.message);esub.disabled=false;esub.textContent="Sign In with Email"}
     return;
   }
