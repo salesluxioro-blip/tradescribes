@@ -47,6 +47,8 @@ html.ts-mode-marketing,html.ts-mode-marketing body{margin:0!important;padding:0!
 html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 
 #ts-marketing-root{--navy:#0A0F1C;--navy2:#111827;--nborder:#1E293B;--slate:#F8FAFC;--border:#E2E8F0;--text:#0F172A;--muted:#475569;--blue:#0066FF;--blueH:#0052CC;--green:#10B981;--greenH:#059669;--sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);--md:0 6px 20px -4px rgba(15,23,42,.08);position:relative;width:100%;min-height:100vh;overflow-x:clip;background:#FFF;color:var(--text)}
+/* Reduced Motion / Motion Toggle Kill-Switch */
+html.ts-still *{animation:none!important;transition:none!important}
 /* Zero-specificity scoped resets so button/link classes ALWAYS win cleanly */
 :where(#ts-marketing-root) *,:where(#ts-marketing-root) *::before,:where(#ts-marketing-root) *::after{box-sizing:border-box}
 :where(#ts-marketing-root) h1,:where(#ts-marketing-root) h2,:where(#ts-marketing-root) h3,:where(#ts-marketing-root) h4{font-family:'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:-.025em;margin:0;line-height:1.15}
@@ -79,9 +81,11 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-nav.ts-light .ts-brand{color:var(--navy)}
 .ts-mark{width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,#0066FF,#004EC4);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,102,255,.4),inset 0 1px 0 rgba(255,255,255,.25);flex-shrink:0}
 .ts-links{display:flex;align-items:center;gap:28px}
-.ts-lk{font-size:14.5px;font-weight:600;color:#CBD5E1!important;transition:color .18s}
-.ts-lk:hover{color:#FFF!important}
-.ts-nav.ts-light .ts-lk{color:#475569!important}.ts-nav.ts-light .ts-lk:hover{color:#0F172A!important}
+.ts-lk{position:relative;display:inline-flex;flex-direction:column;height:22px;overflow:hidden;font-size:14px;font-weight:600;color:#CBD5E1!important}
+.ts-lk span{display:block;line-height:22px;transition:transform .32s cubic-bezier(.77,0,.18,1)}
+.ts-lk span:last-child{color:#60A5FA!important;font-weight:700}
+.ts-lk:hover span{transform:translate3d(0,-100%,0)}
+.ts-nav.ts-light .ts-lk{color:#475569!important}.ts-nav.ts-light .ts-lk span:last-child{color:#0066FF!important}
 .ts-acts{display:flex;align-items:center;gap:10px}
 .ts-ghost{font-size:14px;font-weight:600;color:#E2E8F0;padding:9px 14px;border-radius:10px;transition:all .18s}
 .ts-ghost:hover{background:rgba(255,255,255,.1);color:#FFF}
@@ -91,13 +95,18 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-nav.ts-light .ts-demo-nav{color:#047857;background:#ECFDF5;border-color:#A7F3D0!important}
 .ts-nav.ts-light .ts-demo-nav:hover{background:#D1FAE5}
 
-/* High-Contrast Buttons (Bulletproof Visibility & Tactile Feedback) */
-.ts-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;border-radius:11px;padding:12px 22px;transition:all .2s cubic-bezier(.16,1,.3,1);white-space:nowrap;cursor:pointer}
-.ts-btn-p{background-color:#0066FF!important;color:#FFFFFF!important;box-shadow:0 2px 6px rgba(0,102,255,.28),inset 0 1px 0 rgba(255,255,255,.2)}
-.ts-btn-p:hover{background-color:#0052CC!important;transform:translateY(-1px);box-shadow:0 12px 28px -6px rgba(0,102,255,.45)}
+/* High-Contrast SaaS Curtain-Fill Buttons */
+.ts-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;border-radius:11px;padding:12px 22px;transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease;white-space:nowrap;cursor:pointer}
+.ts-btn>*{position:relative;z-index:2}
+.ts-btn-curt::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.14);transform-origin:bottom center;transform:scaleY(0);transition:transform .36s cubic-bezier(.77,0,.18,1);z-index:1}
+.ts-btn-curt:hover::before{transform:scaleY(1)}
+.ts-btn-arrbox{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.14);transition:transform .28s cubic-bezier(.16,1,.3,1)}
+.ts-btn:hover .ts-btn-arrbox{transform:translateX(3px)}
+.ts-btn-p{background-color:#0066FF!important;color:#FFFFFF!important;box-shadow:0 4px 16px rgba(0,102,255,.35),inset 0 1px 0 rgba(255,255,255,.22)}
+.ts-btn-p:hover{background-color:#0052CC!important;transform:translateY(-1px);box-shadow:0 14px 30px -6px rgba(0,102,255,.52)}
 .ts-btn-green{background-color:#10B981!important;color:#FFFFFF!important;box-shadow:0 4px 16px rgba(16,185,129,.38),inset 0 1px 0 rgba(255,255,255,.25)}
 .ts-btn-green:hover{background-color:#059669!important;transform:translateY(-1px);box-shadow:0 12px 28px -6px rgba(16,185,129,.55)}
-.ts-btn-lg{padding:15px 28px;font-size:16px;border-radius:12px}
+.ts-btn-lg{padding:15px 26px;font-size:15.5px;border-radius:12px}
 .ts-btn-g{background-color:rgba(255,255,255,.08)!important;color:#FFFFFF!important;border:1px solid rgba(255,255,255,.2)!important}
 .ts-btn-g:hover{background-color:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.35)!important;transform:translateY(-1px)}
 .ts-btn-o{background-color:#FFFFFF!important;color:#0F172A!important;border:1.5px solid #CBD5E1!important}
@@ -115,16 +124,22 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-mcta .ts-btn{width:100%;min-height:48px}
 @media(max-width:960px){.ts-links,.ts-acts{display:none}.ts-mtog{display:inline-flex}}
 
-/* 3. Split Hero Section */
-.ts-hero{position:relative;background:#0A0F1C;color:#FFF;padding:64px 0 88px;overflow:hidden}
+/* 3. Executive Split Hero Section */
+.ts-hero{position:relative;background:radial-gradient(ellipse 80% 70% at 72% 24%,rgba(0,102,255,.2),transparent 62%),radial-gradient(ellipse 55% 50% at 15% 85%,rgba(16,185,129,.1),transparent 60%),#0A0F1C;color:#FFF;padding:64px 0 88px;min-height:calc(100svh - 72px);display:flex;align-items:center;overflow:hidden}
+#ts-gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.65}
 .ts-grid-bg{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,.08) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 38%,transparent 100%);pointer-events:none}
-.ts-glow{position:absolute;top:-160px;right:-100px;width:680px;height:680px;background:radial-gradient(circle,rgba(0,102,255,.18) 0%,rgba(16,185,129,.06) 42%,rgba(0,102,255,0) 70%);pointer-events:none}
+.ts-glow{position:absolute;top:-160px;right:-100px;width:660px;height:660px;background:radial-gradient(circle,rgba(0,102,255,.22) 0%,rgba(16,185,129,.08) 42%,rgba(0,102,255,0) 70%);pointer-events:none}
 .ts-hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:48px;align-items:center}
-.ts-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid #1E293B;color:#E2E8F0;font-size:13px;font-weight:600;margin-bottom:20px}
+.ts-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;background:rgba(0,102,255,.14);border:1px solid rgba(59,130,246,.35);color:#93C5FD;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:20px}
 .ts-dot{width:8px;height:8px;border-radius:9999px;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
-.ts-h1{font-size:clamp(2.35rem,4.3vw,3.6rem);font-weight:800;color:#FFF;letter-spacing:-.03em;line-height:1.08;margin-bottom:18px}
-.ts-h1 span{color:#60A5FA}
-.ts-hsub{font-size:18px;line-height:1.65;color:#94A3B8;max-width:540px;margin-bottom:26px}
+.ts-h1{font-family:'Plus Jakarta Sans','Inter',sans-serif!important;font-size:clamp(2.45rem,4.7vw,3.95rem);font-weight:800!important;color:#FFF;letter-spacing:-.035em;line-height:1.05;margin-bottom:20px}
+.ts-h1 span.ts-h1-acc{background:linear-gradient(90deg,#60A5FA 0%,#34D399 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ts-hsub{font-size:17.5px;line-height:1.65;color:#CBD5E1;max-width:540px;margin-bottom:26px}
+.ts-scroll-cue{position:absolute;right:28px;bottom:24px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.24em;color:#94A3B8;opacity:.75;pointer-events:none}
+.ts-scroll-bar{width:1px;height:40px;background:rgba(148,163,184,.25);position:relative;overflow:hidden}
+.ts-scroll-bar::after{content:'';position:absolute;left:0;top:0;width:100%;height:16px;background:#60A5FA;animation:ts-drip 1.9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes ts-drip{0%{transform:translate3d(0,-100%,0)}100%{transform:translate3d(0,250%,0)}}
+@media(max-width:960px){.ts-scroll-cue{display:none}}
 .ts-hctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .ts-htrust{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#94A3B8;line-height:1.5;margin-bottom:24px}
 .ts-htrust svg{color:#10B981;flex-shrink:0}
@@ -251,26 +266,46 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-minner{display:block;will-change:transform}
 .ts-mag{will-change:transform}
 
-/* Floating Voice Tour Audio Pill (Fixed Bottom-Right) */
-.ts-audpill{position:fixed;right:22px;bottom:22px;z-index:55;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:9999px;background-color:rgba(10,15,28,.94)!important;color:#FFFFFF!important;border:1px solid #334155!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:700;box-shadow:0 16px 36px rgba(0,0,0,.42);transition:transform .2s ease,border-color .2s ease,background-color .2s ease}
-.ts-audpill:hover{transform:translate3d(0,-2px,0);border-color:#10B981!important}
-.ts-audpill.ts-on{border-color:#10B981!important;background-color:rgba(6,44,34,.95)!important}
-.ts-auddot{position:relative;width:10px;height:10px;border-radius:9999px;background:#10B981;flex-shrink:0}
-.ts-auddot::after{content:'';position:absolute;inset:-4px;border-radius:9999px;border:2px solid #10B981;opacity:.6;animation:ts-ap 1.9s ease-out infinite;will-change:transform,opacity}
+/* 4A-2. Scroll-Illuminating Executive SaaS Statement */
+.ts-manif{position:relative;background:#0A0F1C;color:#FFF;padding:88px 0;border-bottom:1px solid #1E293B;overflow:hidden}
+.ts-manif-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,102,255,.15),rgba(16,185,129,.07) 44%,transparent 72%);pointer-events:none}
+.ts-manif-k{text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#60A5FA;margin-bottom:20px}
+.ts-manif-txt{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:clamp(1.7rem,3.4vw,2.95rem);font-weight:800;line-height:1.22;letter-spacing:-.028em;text-align:center;max-width:940px;margin:0 auto;color:#F8FAFC}
+.ts-mw{display:inline-block;opacity:.22;transition:opacity .28s ease,color .28s ease;will-change:opacity}
+.ts-mw.ts-lit{opacity:1}
+.ts-mw.ts-acc.ts-lit{color:#34D399}
+.ts-mw.ts-blu.ts-lit{color:#60A5FA}
+.ts-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:30px auto 0;max-width:260px}
+.ts-orn::before,.ts-orn::after{content:'';flex:1;height:1px;background:rgba(148,163,184,.28)}
+.ts-orn-d{width:7px;height:7px;border-radius:9999px;background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.22);flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.ts-mw{opacity:1!important}}
+
+/* Floating Bottom-Right Audio Guide Pill & Motion Control */
+.ts-dock-r{position:fixed;right:20px;bottom:20px;z-index:76;display:flex;align-items:center;gap:8px}
+.ts-audpill{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 12px;border-radius:9999px;background-color:rgba(10,15,28,.92)!important;color:#FFFFFF!important;border:1px solid #334155!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;font-weight:700;box-shadow:0 14px 32px rgba(0,0,0,.35);transition:transform .2s ease,border-color .2s ease,background-color .2s ease}
+.ts-audpill:hover{transform:translate3d(0,-2px,0);border-color:#0066FF!important}
+.ts-audpill.ts-on{border-color:#10B981!important;background-color:#062C22!important}
+.ts-auddot{position:relative;width:10px;height:10px;border-radius:9999px;background:#0066FF;flex-shrink:0}
+.ts-auddot::after{content:'';position:absolute;inset:-4px;border-radius:9999px;border:2px solid #60A5FA;opacity:.7;animation:ts-ap 1.8s ease-out infinite;will-change:transform,opacity}
 .ts-audpill.ts-on .ts-auddot{display:none}
-@keyframes ts-ap{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+@keyframes ts-ap{0%{transform:scale(.8);opacity:.85}100%{transform:scale(2.3);opacity:0}}
 .ts-eq{display:none;align-items:flex-end;gap:2.5px;height:14px;width:16px;flex-shrink:0}
 .ts-audpill.ts-on .ts-eq{display:inline-flex}
 .ts-eq span{width:3px;height:100%;border-radius:99px;background:#34D399;transform-origin:bottom center;animation:ts-eq .75s ease-in-out infinite;will-change:transform}
 .ts-eq span:nth-child(2){animation-delay:.15s}.ts-eq span:nth-child(3){animation-delay:.3s}.ts-eq span:nth-child(4){animation-delay:.45s}
 @keyframes ts-eq{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
-.ts-audch{font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(16,185,129,.18);padding:2px 8px;border-radius:9999px;display:none}
+.ts-audch{font-size:10.5px;font-weight:700;color:#6EE7B7;background:rgba(16,185,129,.18);padding:2px 7px;border-radius:9999px;display:none}
 .ts-audpill.ts-on .ts-audch{display:inline-flex}
-@media(max-width:768px){.ts-audpill{right:14px;bottom:84px;padding:9px 13px;font-size:12px}}
+.ts-motbtn{width:44px;height:44px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;background-color:rgba(10,15,28,.92)!important;color:#94A3B8!important;border:1px solid #334155!important;backdrop-filter:blur(12px);box-shadow:0 14px 32px rgba(0,0,0,.35);transition:transform .2s ease,border-color .2s ease,color .2s ease}
+.ts-motbtn:hover{transform:translate3d(0,-2px,0);border-color:#0066FF!important;color:#FFF!important}
+@media(max-width:768px){.ts-dock-r{right:12px;bottom:84px}.ts-audpill{height:40px;padding:0 13px 0 10px;font-size:12px}.ts-motbtn{width:40px;height:40px}}
 
-/* Custom Desktop Cursor Pill (pointer: fine ONLY) */
+/* Contextual Desktop Cursor Pill (appears cleanly ONLY over interactive cards) */
 .ts-cursor{display:none}
-@media(hover:hover) and (pointer:fine){.ts-cursor{display:inline-flex;align-items:center;justify-content:center;position:fixed;top:0;left:0;z-index:9999;pointer-events:none;padding:7px 14px;border-radius:9999px;background:#0066FF;color:#FFF;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 26px rgba(0,102,255,.45);opacity:0;transform:translate3d(-100px,-100px,0) scale(.6);transition:opacity .18s ease,background-color .18s ease;will-change:transform,opacity}.ts-cursor.ts-show{opacity:1}.ts-cursor.ts-listen{background:#10B981;box-shadow:0 10px 26px rgba(16,185,129,.45)}}
+@media(hover:hover) and (pointer:fine){.ts-cursor{display:inline-flex;align-items:center;justify-content:center;position:fixed;top:0;left:0;z-index:9999;pointer-events:none;padding:7px 14px;border-radius:9999px;background:rgba(0,102,255,.94);color:#FFF;border:1px solid rgba(147,197,253,.5);font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 26px rgba(0,102,255,.38);opacity:0;transform:translate3d(-50%,-50%,0) scale(.75);transition:opacity .18s ease,transform .18s ease,background-color .18s ease;will-change:transform,opacity}.ts-cursor.ts-show{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}.ts-cursor.ts-listen{background:rgba(16,185,129,.95);border-color:rgba(110,231,183,.55);box-shadow:0 12px 26px rgba(16,185,129,.38)}}
+
+/* Architectural SaaS Footer Wordmark */
+.ts-fword{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:800;font-size:clamp(3rem,11.5vw,10.2rem);line-height:.92;letter-spacing:-.045em;text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid var(--border);background:linear-gradient(180deg,#0A0F1C 0%,#1E3A8A 68%,#0066FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.14;user-select:none}
 
 /* Live App Try Banner (Helps new visitors immediately explore Writer, Invoice, Reviews, CRM) */
 .ts-trybanner{margin-top:26px;background:#FFF;border:1px solid #DBEAFE;border-radius:14px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--sm)}
@@ -468,14 +503,14 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
       <span>TradeScribe</span>
     </a>
     <nav class="ts-links" aria-label="Primary Navigation">
-      <a href="#features" class="ts-lk">Features</a>
-      <a href="#how-it-works" class="ts-lk">How It Works</a>
-      <a href="#pricing" class="ts-lk">Pricing</a>
-      <a href="#faq" class="ts-lk">FAQ</a>
+      <a href="#story" class="ts-lk"><span>Walkthrough</span><span>Walkthrough</span></a>
+      <a href="#features" class="ts-lk"><span>Features</span><span>Features</span></a>
+      <a href="#pricing" class="ts-lk"><span>Pricing</span><span>Pricing</span></a>
+      <a href="#faq" class="ts-lk"><span>FAQ</span><span>FAQ</span></a>
     </nav>
     <div class="ts-acts">
       <button type="button" class="ts-ghost" data-act="login">Log In</button>
-      <button type="button" class="ts-btn ts-btn-p ts-mag" data-act="trial">Start Free Trial</button>
+      <button type="button" class="ts-btn ts-btn-p ts-btn-curt ts-mag" data-act="trial"><span>Start Free Trial</span><span class="ts-btn-arrbox"><svg width="13" height="13"><use href="#ic-arr"/></svg></span></button>
     </div>
     <button type="button" class="ts-mtog" id="ts-mtog" aria-label="Toggle Menu" aria-expanded="false">
       <svg id="ts-im" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
@@ -497,18 +532,20 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 <main>
 <!-- 3. HIGH-CONVERTING SPLIT HERO + INTERACTIVE LIVE VOICE-TO-INVOICE SIMULATOR -->
 <section class="ts-hero" id="ts-hero">
+  <canvas id="ts-gl" aria-hidden="true"></canvas>
   <div class="ts-grid-bg" aria-hidden="true"></div>
   <div class="ts-glow" aria-hidden="true"></div>
+  <div class="ts-scroll-cue" aria-hidden="true"><span>SCROLL</span><span class="ts-scroll-bar"></span></div>
   <div class="ts-wrap ts-hero-in">
     <div>
       <div class="ts-pill"><span class="ts-dot"></span><span>AI Operating System for Trade Pros</span></div>
-      <h1 class="ts-h1"><span class="ts-mline"><span class="ts-minner">Speak the Job.</span></span><span class="ts-mline"><span class="ts-minner"><span>Send the Invoice in 30 Seconds.</span></span></span></h1>
+      <h1 class="ts-h1"><span class="ts-mline"><span class="ts-minner">Speak the Job.</span></span><span class="ts-mline"><span class="ts-minner"><span class="ts-h1-acc">Send the Invoice in 30 Seconds.</span></span></span></h1>
       <p class="ts-hsub">Stop wasting your evenings on paperwork. Record a quick voice note from your truck, and TradeScribe instantly generates itemized quotes, professional invoices, and client contracts.</p>
       <div class="ts-hctas">
-        <button type="button" class="ts-btn ts-btn-p ts-btn-lg ts-mag" data-act="trial">
-          <span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg>
+        <button type="button" class="ts-btn ts-btn-p ts-btn-curt ts-btn-lg ts-mag" data-act="trial">
+          <span>Start 7-Day Free Trial</span><span class="ts-btn-arrbox"><svg width="14" height="14"><use href="#ic-arr"/></svg></span>
         </button>
-        <a href="#story" class="ts-btn ts-btn-g ts-btn-lg">
+        <a href="#story" class="ts-btn ts-btn-g ts-btn-curt ts-btn-lg">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           <span>See How It Works</span>
         </a>
@@ -641,7 +678,17 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
         <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0A0F1C">US &middot; CA &middot; UK</div>
         <div style="font-size:12.5px;color:#64748B;font-weight:600">GST/HST &amp; Sales Tax Ready</div>
       </div>
-    </div>
+          </div>
+  </div>
+</section>
+
+<!-- 4A-2. SCROLL-ILLUMINATING EXECUTIVE STATEMENT -->
+<section class="ts-manif" id="manifesto" aria-label="The TradeScribe Standard">
+  <div class="ts-manif-glow" aria-hidden="true"></div>
+  <div class="ts-wrap" style="position:relative;z-index:2">
+    <div class="ts-manif-k">Built For Trade Contractors</div>
+    <p class="ts-manif-txt" id="ts-manif-txt">Your craft built the neighborhood. Your evenings should never belong to paperwork. Speak one 20-second voice note from your truck &mdash; and let TradeScribe build the quote, e-sign the contract, calculate the tax, and collect the payout.</p>
+    <div class="ts-orn" aria-hidden="true"><span class="ts-orn-d"></span></div>
   </div>
 </section>
 
@@ -926,7 +973,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   <div class="ts-wrap">
     <div class="ts-sh ts-rev">
       <span class="ts-eye">How It Works</span>
-      <h2 class="ts-stitle">From Voice Note to Paid Invoice in 3 Steps</h2>
+      <h2 class="ts-stitle ts-mask-h"><span class="ts-mline"><span class="ts-minner">From Voice Note to Paid Invoice in 3 Steps</span></span></h2>
       <p class="ts-ssub">No steep learning curve. If you can leave a voicemail, you already know how to use TradeScribe.</p>
     </div>
     <div class="ts-steps">
@@ -1123,19 +1170,25 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
       <span>&copy; 2026 TradeScribe. All rights reserved.</span>
       <span class="ts-sbadge" style="font-size:13px;padding:5px 12px;background:#F8FAFC"><svg width="14" height="14" style="color:#0066FF"><use href="#ic-lock"/></svg><span>Payments powered by Stripe</span></span>
     </div>
+    <div class="ts-fword" aria-hidden="true">TradeScribe</div>
   </div>
 </footer>
 
-<!-- FLOATING VOICE TOUR AUDIO PILL -->
-<button type="button" class="ts-audpill" id="ts-audpill" aria-pressed="false" data-cursor="Listen">
-  <span class="ts-auddot" aria-hidden="true"></span>
-  <span class="ts-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-  <span id="ts-audlbl">Sound Off &middot; Enable Voice Tour</span>
-  <span class="ts-audch" id="ts-audch">Hero</span>
-</button>
+<!-- FLOATING AUDIO GUIDE & MOTION CONTROLS (BOTTOM-RIGHT) -->
+<div class="ts-dock-r">
+  <button type="button" class="ts-motbtn" id="ts-motbtn" aria-label="Toggle animations" aria-pressed="true" title="Toggle Motion">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/></svg>
+  </button>
+  <button type="button" class="ts-audpill" id="ts-audpill" aria-pressed="false" data-cursor="Listen">
+    <span class="ts-auddot" aria-hidden="true"></span>
+    <span class="ts-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span id="ts-audlbl">Sound Off &middot; Enable Voice Tour</span>
+    <span class="ts-audch" id="ts-audch">Hero</span>
+  </button>
+</div>
 
-<!-- DESKTOP CUSTOM CURSOR PILL -->
-<div class="ts-cursor" id="ts-cursor" aria-hidden="true">Explore</div>
+<!-- CONTEXTUAL DESKTOP CURSOR PILL (pointer: fine ONLY) -->
+<div class="ts-cursor" id="ts-cursor" aria-hidden="true"></div>
 
 <!-- MOBILE STICKY CONVERSION BAR -->
 <div class="ts-mstick" id="ts-mstick" aria-label="Quick Trial Bar">
@@ -1315,7 +1368,7 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 // Mobile drawer
 const mtog=$("ts-mtog"),mdraw=$("ts-mdraw");
 function setMenu(o){
-  if(o)mdraw.style.top=Math.max(0,Math.round(nav.getBoundingClientRect().bottom))+"px";
+    if(o)mdraw.style.top=Math.max(0,Math.round(nav.getBoundingClientRect().bottom))+"px";
   mdraw.classList.toggle("ts-open",o);mdraw.setAttribute("aria-hidden",!o);mtog.setAttribute("aria-expanded",o);
   $("ts-im").style.display=o?"none":"block";$("ts-ix").style.display=o?"block":"none";
 }
@@ -1558,27 +1611,94 @@ setInterval(syncLiveAppPricing,400);
 renderPrice();
 
 // =========================================================================
-// 1. AUDIO GUIDE PROVIDER + INTERACTIVE "PLAY 10-SEC SAMPLE JOB NOTE"
+// 1. BULLETPROOF AUDIO GUIDE PROVIDER (WEB AUDIO AMBIENT SCORE + MP3 / INSTANT VOICE FALLBACK)
 // =========================================================================
 const AudioGuideProvider=(()=>{
   const TRACKS={
-    "ts-hero":{src:"/audio/hero-intro.mp3",label:"Hero"},
-    "story":{src:"/audio/demo-walkthrough.mp3",label:"Walkthrough"},
-    "final-cta":{src:"/audio/closing-cta.mp3",label:"Offer"}
+    "ts-hero":{src:"/audio/hero-intro.mp3",label:"Hero",text:"Welcome to TradeScribe, the AI operating system for trade pros. Record a twenty second voice note from your truck, and send a branded invoice in thirty seconds."},
+    "story":{src:"/audio/demo-walkthrough.mp3",label:"Walkthrough",text:"First, speak your job note naturally. Next, AI extracts your labor, materials, and taxes into a clean quote and contract. Finally, your client e-signs and pays online via Stripe."},
+    "final-cta":{src:"/audio/closing-cta.mp3",label:"Offer",text:"Ready to get your evenings back? Start your seven day free trial today and get thirty percent off automatically with code LAUNCH 30."}
   };
+  const SAMPLE_TEXT="Hey TradeScribe, invoice for Mike Henderson. Replaced the fifty gallon commercial hot water tank, three hours licensed plumbing labor, plus copper fittings and shut off valve. Apply standard tax and attach the Stripe link.";
   let enabled=false,activeSec="ts-hero",bgAudio=null,sampleAudio=null,samplePlaying=false,sampleTimers=[];
-  const audCache={};
+  let actx=null,ambGain=null,ambOscs=[],ambTimer=null,chIdx=0;
+  const mp3Ok={},audCache={};
   const pill=$("ts-audpill"),lbl=$("ts-audlbl"),chEl=$("ts-audch");
   const sampleBtn=$("ts-play-sample"),sampleLbl=$("ts-sample-lbl"),wavesEl=$("ts-waves");
 
+  function ensureACtx(){
+    try{
+      if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)actx=new AC()}
+      if(actx&&actx.state==="suspended")actx.resume().catch(()=>{});
+    }catch(e){}
+    return actx;
+  }
+  function startAmbient(){
+    const c=ensureACtx();if(!c)return;
+    if(ambGain){ambGain.gain.cancelScheduledValues(c.currentTime);ambGain.gain.linearRampToValueAtTime(0.085,c.currentTime+0.5);return}
+    const chords=[[130.81,196.00,246.94,329.63],[146.83,220.00,293.66,369.99],[110.00,164.81,220.00,329.63],[174.61,220.00,261.63,329.63]];
+    const flt=c.createBiquadFilter();flt.type="lowpass";flt.frequency.value=520;flt.Q.value=0.7;
+    ambGain=c.createGain();ambGain.gain.setValueAtTime(0.0001,c.currentTime);
+    ambGain.gain.linearRampToValueAtTime(0.085,c.currentTime+0.7);
+    flt.connect(ambGain);ambGain.connect(c.destination);
+    ambOscs=chords[0].map((f,i)=>{
+      const o=c.createOscillator();o.type=i%2?"triangle":"sine";o.frequency.value=f;o.detune.value=(i-1.5)*4;
+      const g=c.createGain();g.gain.value=0.22;o.connect(g);g.connect(flt);o.start();return o;
+    });
+    ambTimer=setInterval(()=>{
+      if(!actx||!ambOscs.length)return;
+      chIdx=(chIdx+1)%chords.length;
+      chords[chIdx].forEach((f,i)=>{if(ambOscs[i])ambOscs[i].frequency.setTargetAtTime(f,actx.currentTime,0.65)});
+    },4200);
+  }
+  function setAmbientVol(v){
+    if(actx&&ambGain){try{ambGain.gain.cancelScheduledValues(actx.currentTime);ambGain.gain.linearRampToValueAtTime(Math.max(0.0001,v),actx.currentTime+0.3)}catch(e){}}
+  }
+  function playStripeChime(){
+    const c=ensureACtx();if(!c)return;
+    [[1046.5,0],[1318.5,0.12]].forEach(([freq,off])=>{
+      try{
+        const o=c.createOscillator(),g=c.createGain();
+        o.type="sine";o.frequency.value=freq;
+        const t0=c.currentTime+off;
+        g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(0.14,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.55);
+        o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+0.6);
+      }catch(e){}
+    });
+  }
+  function pickVoice(){
+    try{
+      const vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];
+      return vs.find(v=>/andrew|guy|natural|google us english|samantha|daniel/i.test(v.name)&&/^en/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+    }catch(e){return null}
+  }
+  function stopSpeech(){try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}}
+  function speakFallback(text,onEnd){
+    try{
+      if(!window.speechSynthesis)return;
+      stopSpeech();
+      const u=new SpeechSynthesisUtterance(text);
+      const v=pickVoice();if(v)u.voice=v;
+      u.rate=0.98;u.pitch=1.0;u.volume=0.95;
+      if(onEnd)u.onend=u.onerror=onEnd;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  async function hasMp3(src){
+    if(src in mp3Ok)return mp3Ok[src];
+    try{
+      const r=await fetch(src,{method:"HEAD"});
+      const ct=(r.headers&&r.headers.get("content-type"))||"";
+      mp3Ok[src]=Boolean(r.ok&&/audio\/|octet-stream/i.test(ct));
+    }catch(e){mp3Ok[src]=false}
+    return mp3Ok[src];
+  }
+  // Pre-probe audio files on load so clicks trigger MP3 or Voice synchronously inside user gesture (iOS/Safari safe)
+  Object.values(TRACKS).forEach(t=>hasMp3(t.src));
+  hasMp3("/audio/sample-job-note.mp3");
   function getAudio(src){
-    if(audCache[src]===false)return null;
-    if(!audCache[src]){
-      const a=new Audio();a.preload="none";a.src=src;a.volume=0;
-      a.addEventListener("error",()=>{audCache[src]=false});
-      audCache[src]=a;
-    }
-    return audCache[src]||null;
+    if(!audCache[src]){const a=new Audio(src);a.preload="auto";a.volume=0;audCache[src]=a}
+    return audCache[src];
   }
   function fadeVol(a,to,ms,done){
     if(!a){if(done)done();return}
@@ -1596,28 +1716,34 @@ const AudioGuideProvider=(()=>{
     const meta=TRACKS[secId];
     if(chEl&&meta)chEl.textContent=meta.label;
     if(!enabled||samplePlaying||!meta)return;
-    const next=getAudio(meta.src);
-    if(bgAudio&&bgAudio!==next){
-      const prev=bgAudio;
-      fadeVol(prev,0,300,()=>{try{prev.pause()}catch(e){}});
-    }
-    bgAudio=next;
-    if(next){
-      try{
-        const pr=next.play();
-        if(pr&&typeof pr.then==="function")pr.then(()=>fadeVol(next,.88,300)).catch(()=>{});
-      }catch(e){}
-    }
+    stopSpeech();
+    if(bgAudio){const prev=bgAudio;fadeVol(prev,0,300,()=>{try{prev.pause()}catch(e){}});bgAudio=null}
+    setAmbientVol(0.055);
+    const playTrack=ok=>{
+      if(!enabled||samplePlaying||activeSec!==secId)return;
+      if(ok){
+        const next=getAudio(meta.src);
+        bgAudio=next;
+        try{next.currentTime=0;const pr=next.play();if(pr&&pr.then)pr.then(()=>fadeVol(next,.92,300)).catch(()=>speakFallback(meta.text))}catch(e){speakFallback(meta.text)}
+      }else{
+        speakFallback(meta.text);
+      }
+    };
+    if(meta.src in mp3Ok)playTrack(mp3Ok[meta.src]);
+    else hasMp3(meta.src).then(playTrack);
   }
   function pauseBgForSample(){
+    stopSpeech();
     if(bgAudio){const p=bgAudio;fadeVol(p,0,220,()=>{try{p.pause()}catch(e){}})}
+    if(enabled)setAmbientVol(0.03);
   }
   function resumeBgAfterSample(){
-    if(enabled&&!samplePlaying)crossfadeTo(activeSec);
+    if(enabled&&!samplePlaying){setAmbientVol(0.08);crossfadeTo(activeSec)}
   }
   function stopSample(){
     samplePlaying=false;
     sampleTimers.forEach(clearTimeout);sampleTimers=[];
+    stopSpeech();
     if(sampleAudio){try{sampleAudio.pause();sampleAudio.currentTime=0}catch(e){}}
     if(sampleBtn)sampleBtn.classList.remove("ts-on");
     if(sampleLbl)sampleLbl.textContent="Play 10-Sec Sample Job Note";
@@ -1625,6 +1751,7 @@ const AudioGuideProvider=(()=>{
     resumeBgAfterSample();
   }
   function playSample(){
+    ensureACtx();
     if(samplePlaying){stopSample();return}
     samplePlaying=true;
     pauseBgForSample();
@@ -1644,11 +1771,18 @@ const AudioGuideProvider=(()=>{
     $("ts-dtr").textContent="";
     $("ts-dpill").innerHTML='<svg width="13" height="13"><use href="#ic-bolt"/></svg><span>Listening &amp; Extracting...</span>';
 
-    const sa=getAudio("/audio/sample-job-note.mp3");
-    sampleAudio=sa;
-    if(sa){
-      try{sa.currentTime=0;sa.volume=.95;sa.onended=()=>stopSample();const pr=sa.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
-    }
+    // Real MP3 if uploaded, otherwise instant natural browser voice (100% synchronous inside click gesture!)
+    const startSampleVoice=ok=>{
+      if(!samplePlaying)return;
+      if(ok){
+        const sa=getAudio("/audio/sample-job-note.mp3");sampleAudio=sa;
+        try{sa.currentTime=0;sa.volume=.95;sa.onended=()=>stopSample();const pr=sa.play();if(pr&&pr.catch)pr.catch(()=>speakFallback(SAMPLE_TEXT))}catch(e){speakFallback(SAMPLE_TEXT)}
+      }else{
+        speakFallback(SAMPLE_TEXT);
+      }
+    };
+    if("/audio/sample-job-note.mp3" in mp3Ok)startSampleVoice(mp3Ok["/audio/sample-job-note.mp3"]);
+    else hasMp3("/audio/sample-job-note.mp3").then(startSampleVoice);
     const words=curDemo.tr.split(" ");
     words.forEach((wd,i)=>sampleTimers.push(setTimeout(()=>{
       $("ts-dtr").textContent+=(i?" ":"")+wd;
@@ -1660,21 +1794,39 @@ const AudioGuideProvider=(()=>{
       $("ts-isub").textContent="$1,320.00";$("ts-itax").textContent="$165.00";$("ts-itot").textContent="$1,485.00";
       $("ts-dpill").innerHTML='<svg width="13" height="13"><use href="#ic-bolt"/></svg><span>Generated in 2.1s</span>';
     },6400));
-    sampleTimers.push(setTimeout(()=>{if(badge)badge.style.opacity="1"},7600));
-    sampleTimers.push(setTimeout(()=>{if(samplePlaying&&(!sampleAudio||sampleAudio.paused||sampleAudio.ended))stopSample()},10500));
+    sampleTimers.push(setTimeout(()=>{if(badge)badge.style.opacity="1";playStripeChime()},7600));
+    sampleTimers.push(setTimeout(()=>{if(samplePlaying&&(!sampleAudio||sampleAudio.paused||sampleAudio.ended))stopSample()},11200));
   }
 
   if(pill){
     pill.addEventListener("click",()=>{
+      ensureACtx();
       enabled=!enabled;
       pill.classList.toggle("ts-on",enabled);
       pill.setAttribute("aria-pressed",enabled?"true":"false");
       if(lbl)lbl.textContent=enabled?"Sound On":"Sound Off · Enable Voice Tour";
-      if(enabled){crossfadeTo(activeSec)}
-      else if(bgAudio){const p=bgAudio;fadeVol(p,0,300,()=>{try{p.pause()}catch(e){}})}
+      if(enabled){
+        startAmbient();
+        crossfadeTo(activeSec);
+      }else{
+        stopSpeech();
+        setAmbientVol(0.0001);
+        if(bgAudio){const p=bgAudio;fadeVol(p,0,300,()=>{try{p.pause()}catch(e){}})}
+      }
     });
   }
   if(sampleBtn)sampleBtn.addEventListener("click",playSample);
+  if(window.speechSynthesis)try{window.speechSynthesis.getVoices()}catch(e){}
+
+  // Motion toggle button (Vainqueur .ts-still toggle)
+  const motBtn=$("ts-motbtn");
+  if(motBtn){
+    motBtn.addEventListener("click",()=>{
+      const off=document.documentElement.classList.toggle("ts-still");
+      motBtn.setAttribute("aria-pressed",off?"false":"true");
+      motBtn.style.opacity=off?"0.45":"1";
+    });
+  }
 
   let secIO=null;
   if("IntersectionObserver"in window){
@@ -1689,12 +1841,60 @@ const AudioGuideProvider=(()=>{
   }
   return{
     destroy(){
-      stopSample();
+      stopSample();stopSpeech();
+      if(ambTimer)clearInterval(ambTimer);
+      if(actx){try{actx.close()}catch(e){}}
       if(bgAudio){try{bgAudio.pause()}catch(e){}}
       if(secIO)secIO.disconnect();
     }
   };
 })();
+
+// =========================================================================
+// 1B. HERO ATMOSPHERIC BLUE & EMERALD AMBIENT PARTICLE CANVAS (#ts-gl)
+// =========================================================================
+(function initHeroCanvas(){
+  const c=$("ts-gl");if(!c)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const ctx=c.getContext("2d");if(!ctx)return;
+  let w=0,h=0,mx=0,my=0,raf=0;
+  const pts=Array.from({length:38},(_,i)=>({x:Math.random(),y:Math.random(),r:1+Math.random()*1.9,vx:(Math.random()-.5)*0.00016,vy:-0.0001-Math.random()*0.00022,em:i%3===0,a:0.22+Math.random()*0.48}));
+  function resize(){w=c.width=c.offsetWidth||innerWidth;h=c.height=c.offsetHeight||760}
+  resize();addEventListener("resize",resize,{passive:true});
+  addEventListener("mousemove",e=>{mx=(e.clientX/innerWidth-.5)*24;my=(e.clientY/innerHeight-.5)*16},{passive:true});
+  function draw(){
+    if(!document.documentElement.classList.contains("ts-still")){
+      ctx.clearRect(0,0,w,h);
+      for(const p of pts){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.y<-0.05){p.y=1.05;p.x=Math.random()}
+        if(p.x<-0.05)p.x=1.05;if(p.x>1.05)p.x=-0.05;
+        ctx.beginPath();
+        ctx.arc(p.x*w+mx*p.r*0.45,p.y*h+my*p.r*0.45,p.r,0,Math.PI*2);
+        ctx.fillStyle=p.em?"rgba(52,211,153,"+p.a+")":"rgba(96,165,250,"+(p.a*0.9)+")";
+        ctx.fill();
+      }
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  raf=requestAnimationFrame(draw);
+  addEventListener("pagehide",()=>cancelAnimationFrame(raf));
+})();
+
+// =========================================================================
+// 1C. SCROLL-ILLUMINATING EXECUTIVE STATEMENT WORDS (#ts-manif-txt)
+// =========================================================================
+const manifEl=$("ts-manif-txt");
+const manifWords=[];
+if(manifEl){
+  const bluSet=new Set(["20-second","voice","note","TradeScribe"]);
+  const accSet=new Set(["quote,","contract,","tax,","payout."]);
+  manifEl.innerHTML=manifEl.textContent.trim().split(/\s+/).map(w=>{
+    const cls=accSet.has(w)?" ts-acc":(bluSet.has(w)?" ts-blu":"");
+    return '<span class="ts-mw'+cls+'">'+w+'</span>';
+  }).join(" ");
+  manifWords.push(...manifEl.querySelectorAll(".ts-mw"));
+}
 
 // =========================================================================
 // 2. PINNED STORY STAGE HELPER (Works with GSAP ScrollTrigger + Click Rail)
@@ -1794,6 +1994,18 @@ stSteps.forEach(btn=>btn.addEventListener("click",()=>{
         return()=>st.kill();
       });
 
+      // Scroll-illuminating manifesto words (Vainqueur style)
+      if(manifWords.length&&$("manifesto")){
+        const mst=ScrollTrigger.create({
+          trigger:$("manifesto"),start:"top 78%",end:"bottom 42%",scrub:true,
+          onUpdate:self=>{
+            const cut=Math.floor(self.progress*manifWords.length*1.08);
+            manifWords.forEach((w,i)=>w.classList.toggle("ts-lit",i<=cut));
+          }
+        });
+        stInstances.push(mst);
+      }
+
       if(finePtr){
         document.querySelectorAll(".ts-mag").forEach(btn=>{
           btn.addEventListener("mousemove",e=>{
@@ -1809,10 +2021,10 @@ stSteps.forEach(btn=>btn.addEventListener("click",()=>{
 
         const curEl=$("ts-cursor");
         if(curEl){
-          const xTo=gsap.quickTo(curEl,"x",{duration:0.2,ease:"power3"});
-          const yTo=gsap.quickTo(curEl,"y",{duration:0.2,ease:"power3"});
+          const xTo=gsap.quickTo(curEl,"x",{duration:0.22,ease:"power3"});
+          const yTo=gsap.quickTo(curEl,"y",{duration:0.22,ease:"power3"});
           addEventListener("mousemove",e=>{
-            xTo(e.clientX+14);yTo(e.clientY+14);
+            xTo(e.clientX);yTo(e.clientY);
             const hit=e.target&&e.target.closest?e.target.closest("[data-cursor]"):null;
             if(hit){
               const lbl=hit.getAttribute("data-cursor");
