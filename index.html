@@ -73,7 +73,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 /* 2. Sticky Glassmorphism Navbar */
 .ts-nav{position:sticky;top:0;z-index:50;background:rgba(10,15,28,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s,border-color .25s,box-shadow .25s}
 .ts-nav.ts-light{background:rgba(255,255,255,.94);border-bottom-color:var(--border);box-shadow:0 4px 20px -6px rgba(15,23,42,.08)}
-.ts-prog{position:absolute;left:0;bottom:-1px;height:2.5px;width:0;background:linear-gradient(90deg,#0066FF,#10B981);transition:width .08s linear;pointer-events:none}
+.ts-prog{position:absolute;left:0;bottom:-1px;height:2.5px;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#0066FF,#10B981);will-change:transform;pointer-events:none}
 .ts-nav-in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .ts-brand{display:inline-flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em;color:#FFF}
 .ts-nav.ts-light .ts-brand{color:var(--navy)}
@@ -152,9 +152,15 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-rep:hover{color:#FFF;background:rgba(255,255,255,.14)}
 .ts-wrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .ts-waves{display:flex;align-items:center;gap:3px;height:26px;flex:1}
-.ts-wb{flex:1;min-width:3px;max-width:5px;border-radius:99px;background:#3B82F6;animation:ts-wv 1.15s ease-in-out infinite}
+.ts-wb{flex:1;min-width:3px;max-width:5px;height:100%;border-radius:99px;background:#3B82F6;transform-origin:center;transform:scaleY(.28);animation:ts-wv 1.15s ease-in-out infinite;will-change:transform,opacity}
 .ts-wb:nth-child(odd){background:#10B981}
-@keyframes ts-wv{0%,100%{height:22%;opacity:.45}50%{height:95%;opacity:1}}
+.ts-waves.ts-playing .ts-wb{animation-duration:.55s}
+@keyframes ts-wv{0%,100%{transform:scaleY(.24);opacity:.45}50%{transform:scaleY(.96);opacity:1}}
+.ts-samplebtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;border-radius:10px;background-color:rgba(16,185,129,.16)!important;border:1px solid rgba(16,185,129,.45)!important;color:#6EE7B7!important;font-size:13px;font-weight:800;margin-bottom:10px;transition:transform .18s,background-color .18s,border-color .18s}
+.ts-samplebtn:hover{background-color:#10B981!important;border-color:#10B981!important;color:#FFFFFF!important;transform:translateY(-1px)}
+.ts-samplebtn.ts-on{background-color:#10B981!important;border-color:#34D399!important;color:#FFFFFF!important}
+.ts-irow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#334155;transition:opacity .32s ease,transform .32s ease}
+.ts-irow.ts-row-hid{opacity:0;transform:translate3d(0,8px,0)}
 .ts-tmr{font-size:12px;font-weight:700;color:#94A3B8}
 .ts-tr{background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.16);border-radius:10px;padding:11px 13px;font-size:13.5px;line-height:1.5;color:#F1F5F9}
 .ts-tryf{display:none;gap:8px;margin-top:10px}.ts-tryf.ts-open{display:flex}
@@ -176,7 +182,6 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 .ts-paid{display:inline-flex;align-items:center;gap:5px;background:#ECFDF5;color:#059669;border:1px solid #A7F3D0;padding:5px 10px;border-radius:9999px;font-size:12px;font-weight:700;white-space:nowrap;animation:ts-pul 2.8s infinite}
 @keyframes ts-pul{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.3)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
 .ts-irows{display:flex;flex-direction:column;gap:8px;margin-bottom:11px}
-.ts-irow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#334155}
 .ts-isub{font-size:11.5px;color:#64748B;display:block}
 .ts-itots{border-top:1px solid #E2E8F0;padding-top:9px;display:flex;flex-direction:column;gap:4px}
 .ts-imeta{display:flex;justify-content:space-between;font-size:12.5px;color:#64748B}
@@ -211,12 +216,61 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 @media(max-width:1024px){.ts-sp-row{grid-template-columns:1fr}.ts-sp-sum{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 20px;padding:16px}}
 @media(max-width:780px){.ts-sp-grid{grid-template-columns:1fr}.ts-sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ts-sp-stat+.ts-sp-stat{border-left:none}}
 
-/* 4. Trust Strip */
-.ts-strip{background:var(--slate);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 0}
+/* 4. Infinite Trade Marquee Strip */
+.ts-strip{background:var(--slate);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:34px 0}
 .ts-strip-lbl{text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#64748B;margin-bottom:18px}
-.ts-badges{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:11px}
-.ts-tbadge{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;background:#FFF;border:1px solid #E2E8F0;border-radius:9999px;font-size:14px;font-weight:600;color:#334155;box-shadow:var(--sm);transition:all .2s}
-.ts-tbadge:hover{border-color:#CBD5E1;color:#0F172A;transform:translateY(-1px)}.ts-tbadge svg{width:17px;height:17px;color:#475569;flex-shrink:0}
+.ts-mq-wrap{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:4px 0}
+.ts-mq-track{display:flex;align-items:center;gap:14px;width:max-content;animation:ts-mq 28s linear infinite;will-change:transform}
+.ts-mq-wrap:hover .ts-mq-track{animation-play-state:paused}
+@keyframes ts-mq{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.ts-mq-track{animation:none;flex-wrap:wrap;width:100%;justify-content:center}}
+.ts-tbadge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:#FFF;border:1px solid #E2E8F0;border-radius:9999px;font-size:14px;font-weight:600;color:#334155;box-shadow:var(--sm);flex-shrink:0;transition:transform .2s,border-color .2s,color .2s}
+.ts-tbadge:hover{border-color:#CBD5E1;color:#0F172A;transform:translate3d(0,-1px,0)}.ts-tbadge svg{width:17px;height:17px;color:#475569;flex-shrink:0}
+
+/* 4B. Flagship Pinned 3-Stage Scroll-Scrubbed Storytelling */
+.ts-story{position:relative;background:#0A0F1C;color:#FFF;border-bottom:1px solid #1E293B;overflow:hidden}
+.ts-story-pin{position:relative;min-height:100vh;display:flex;align-items:center;padding:72px 0}
+.ts-st-head{text-align:center;max-width:740px;margin:0 auto 42px}
+.ts-st-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.ts-st-rail{position:relative;display:flex;flex-direction:column;gap:14px;padding-left:22px}
+.ts-st-line{position:absolute;left:4px;top:12px;bottom:12px;width:3px;border-radius:99px;background:#1E293B;overflow:hidden}
+.ts-st-fill{width:100%;height:100%;background:linear-gradient(180deg,#0066FF,#10B981);transform-origin:top center;transform:scaleY(.33);will-change:transform}
+.ts-st-step{padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid #1E293B;opacity:.48;transform:translate3d(0,0,0);transition:opacity .3s ease,transform .3s ease,border-color .3s ease,background-color .3s ease;cursor:pointer;text-align:left;width:100%}
+.ts-st-step.ts-on{opacity:1;background:rgba(0,102,255,.12);border-color:#3B82F6;transform:translate3d(6px,0,0)}
+.ts-st-stage{position:relative;min-height:456px;background:linear-gradient(180deg,#131C31 0%,#0E1526 100%);border:1px solid #24324B;border-radius:22px;padding:26px;box-shadow:0 36px 76px -18px rgba(0,0,0,.65);overflow:hidden}
+.ts-st-frame{position:absolute;inset:26px;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:0;transform:translate3d(0,26px,0) scale(.97);pointer-events:none;transition:opacity .38s cubic-bezier(.16,1,.3,1),transform .38s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}
+.ts-st-frame.ts-on{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto}
+.ts-st-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;font-size:12px;font-weight:700;background:rgba(0,102,255,.18);border:1px solid rgba(59,130,246,.4);color:#93C5FD;width:fit-content}
+.ts-st-wcard{background:#FFF;color:#0F172A;border-radius:16px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ts-st-revbox{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#090F1D;border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:15px 18px}
+@media(max-width:960px){.ts-story-pin{min-height:auto;padding:64px 0}.ts-st-grid{grid-template-columns:1fr;gap:24px}.ts-st-rail{display:none}.ts-st-stage{min-height:auto;padding:0;background:transparent;border:none;box-shadow:none;display:flex;flex-direction:column;gap:18px;overflow:visible}.ts-st-frame{position:static;inset:auto;opacity:1!important;transform:none!important;pointer-events:auto;background:#111827;border:1px solid #24324B;border-radius:18px;padding:20px}}
+@media(prefers-reduced-motion:reduce){.ts-story-pin{min-height:auto}.ts-st-stage{min-height:auto;display:flex;flex-direction:column;gap:18px}.ts-st-frame{position:static;opacity:1!important;transform:none!important;pointer-events:auto}}
+
+/* Masked Editorial Headline Reveals & Magnetic CTAs */
+.ts-mline{display:block;overflow:hidden}
+.ts-minner{display:block;will-change:transform}
+.ts-mag{will-change:transform}
+
+/* Floating Voice Tour Audio Pill (Fixed Bottom-Right) */
+.ts-audpill{position:fixed;right:22px;bottom:22px;z-index:55;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:9999px;background-color:rgba(10,15,28,.94)!important;color:#FFFFFF!important;border:1px solid #334155!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:700;box-shadow:0 16px 36px rgba(0,0,0,.42);transition:transform .2s ease,border-color .2s ease,background-color .2s ease}
+.ts-audpill:hover{transform:translate3d(0,-2px,0);border-color:#10B981!important}
+.ts-audpill.ts-on{border-color:#10B981!important;background-color:rgba(6,44,34,.95)!important}
+.ts-auddot{position:relative;width:10px;height:10px;border-radius:9999px;background:#10B981;flex-shrink:0}
+.ts-auddot::after{content:'';position:absolute;inset:-4px;border-radius:9999px;border:2px solid #10B981;opacity:.6;animation:ts-ap 1.9s ease-out infinite;will-change:transform,opacity}
+.ts-audpill.ts-on .ts-auddot{display:none}
+@keyframes ts-ap{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.ts-eq{display:none;align-items:flex-end;gap:2.5px;height:14px;width:16px;flex-shrink:0}
+.ts-audpill.ts-on .ts-eq{display:inline-flex}
+.ts-eq span{width:3px;height:100%;border-radius:99px;background:#34D399;transform-origin:bottom center;animation:ts-eq .75s ease-in-out infinite;will-change:transform}
+.ts-eq span:nth-child(2){animation-delay:.15s}.ts-eq span:nth-child(3){animation-delay:.3s}.ts-eq span:nth-child(4){animation-delay:.45s}
+@keyframes ts-eq{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
+.ts-audch{font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(16,185,129,.18);padding:2px 8px;border-radius:9999px;display:none}
+.ts-audpill.ts-on .ts-audch{display:inline-flex}
+@media(max-width:768px){.ts-audpill{right:14px;bottom:84px;padding:9px 13px;font-size:12px}}
+
+/* Custom Desktop Cursor Pill (pointer: fine ONLY) */
+.ts-cursor{display:none}
+@media(hover:hover) and (pointer:fine){.ts-cursor{display:inline-flex;align-items:center;justify-content:center;position:fixed;top:0;left:0;z-index:9999;pointer-events:none;padding:7px 14px;border-radius:9999px;background:#0066FF;color:#FFF;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 10px 26px rgba(0,102,255,.45);opacity:0;transform:translate3d(-100px,-100px,0) scale(.6);transition:opacity .18s ease,background-color .18s ease;will-change:transform,opacity}.ts-cursor.ts-show{opacity:1}.ts-cursor.ts-listen{background:#10B981;box-shadow:0 10px 26px rgba(16,185,129,.45)}}
 
 /* Live App Try Banner (Helps new visitors immediately explore Writer, Invoice, Reviews, CRM) */
 .ts-trybanner{margin-top:26px;background:#FFF;border:1px solid #DBEAFE;border-radius:14px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:var(--sm)}
@@ -421,7 +475,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
     </nav>
     <div class="ts-acts">
       <button type="button" class="ts-ghost" data-act="login">Log In</button>
-      <button type="button" class="ts-btn ts-btn-p" data-act="trial">Start Free Trial</button>
+      <button type="button" class="ts-btn ts-btn-p ts-mag" data-act="trial">Start Free Trial</button>
     </div>
     <button type="button" class="ts-mtog" id="ts-mtog" aria-label="Toggle Menu" aria-expanded="false">
       <svg id="ts-im" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
@@ -448,13 +502,13 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   <div class="ts-wrap ts-hero-in">
     <div>
       <div class="ts-pill"><span class="ts-dot"></span><span>AI Operating System for Trade Pros</span></div>
-      <h1 class="ts-h1">Speak the Job.<br /><span>Send the Invoice in 30 Seconds.</span></h1>
+      <h1 class="ts-h1"><span class="ts-mline"><span class="ts-minner">Speak the Job.</span></span><span class="ts-mline"><span class="ts-minner"><span>Send the Invoice in 30 Seconds.</span></span></span></h1>
       <p class="ts-hsub">Stop wasting your evenings on paperwork. Record a quick voice note from your truck, and TradeScribe instantly generates itemized quotes, professional invoices, and client contracts.</p>
       <div class="ts-hctas">
-        <button type="button" class="ts-btn ts-btn-p ts-btn-lg" data-act="trial">
+        <button type="button" class="ts-btn ts-btn-p ts-btn-lg ts-mag" data-act="trial">
           <span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg>
         </button>
-        <a href="#how-it-works" class="ts-btn ts-btn-g ts-btn-lg">
+        <a href="#story" class="ts-btn ts-btn-g ts-btn-lg">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           <span>See How It Works</span>
         </a>
@@ -475,20 +529,24 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
       </div>
     </div>
 
-    <div class="ts-shell">
+    <div class="ts-shell" data-cursor="Listen">
       <div class="ts-dtabs" role="tablist" aria-label="Interactive Job Examples">
         <button type="button" class="ts-dtab ts-on" data-preset="plumbing">Plumbing</button>
         <button type="button" class="ts-dtab" data-preset="electrical">Electrical</button>
         <button type="button" class="ts-dtab" data-preset="hvac">HVAC</button>
         <button type="button" class="ts-dtab ts-dtab-try" id="ts-trybtn"><svg width="12" height="12"><use href="#ic-mic"/></svg><span>Try Your Job</span></button>
       </div>
+      <button type="button" class="ts-samplebtn" id="ts-play-sample" data-cursor="Listen">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span id="ts-sample-lbl">Play 10-Sec Sample Job Note</span>
+      </button>
       <div class="ts-vcard">
         <div class="ts-vhead">
           <div class="ts-vbadge"><span class="ts-mic"><svg width="13" height="13"><use href="#ic-mic"/></svg></span><span id="ts-dj">Truck Voice Note &middot; Job #1042</span></div>
           <button type="button" class="ts-rep" id="ts-rep">&#8635; Replay</button>
         </div>
         <div class="ts-wrow">
-          <div class="ts-waves" aria-hidden="true">
+          <div class="ts-waves" id="ts-waves" aria-hidden="true">
             <span class="ts-wb" style="animation-delay:.05s"></span><span class="ts-wb" style="animation-delay:.18s"></span><span class="ts-wb" style="animation-delay:.32s"></span><span class="ts-wb" style="animation-delay:.12s"></span><span class="ts-wb" style="animation-delay:.44s"></span><span class="ts-wb" style="animation-delay:.22s"></span><span class="ts-wb" style="animation-delay:.55s"></span><span class="ts-wb" style="animation-delay:.28s"></span><span class="ts-wb" style="animation-delay:.40s"></span><span class="ts-wb" style="animation-delay:.15s"></span><span class="ts-wb" style="animation-delay:.62s"></span><span class="ts-wb" style="animation-delay:.36s"></span><span class="ts-wb" style="animation-delay:.48s"></span><span class="ts-wb" style="animation-delay:.20s"></span><span class="ts-wb" style="animation-delay:.52s"></span><span class="ts-wb" style="animation-delay:.30s"></span>
           </div>
           <span class="ts-tmr ts-tab" id="ts-dtmr">0:14</span>
@@ -587,17 +645,25 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   </div>
 </section>
 
-<!-- 4. TRADE SPECIALTY TRUST STRIP + LIVE WORKSPACE LAUNCHER -->
+<!-- 4. INFINITE TRADE MARQUEE TRUST STRIP -->
 <section class="ts-strip" aria-label="Supported Trades">
   <div class="ts-wrap">
     <p class="ts-strip-lbl">Built for busy crews across every trade</p>
-    <div class="ts-badges">
-      <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Plumbing</span></div>
-      <div class="ts-tbadge"><svg><use href="#ic-bolt"/></svg><span>Electrical</span></div>
-      <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20m5-17-5 5-5-5m10 14-5-5-5 5M2 12h20M5 7l5 5-5 5m14-10-5 5 5 5"/></svg><span>HVAC</span></div>
-      <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Roofing</span></div>
-      <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/></svg><span>Carpentry</span></div>
-      <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6m4 0a6 6 0 0 1 6 6v3"/></svg><span>General Contracting</span></div>
+    <div class="ts-mq-wrap">
+      <div class="ts-mq-track">
+        <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Plumbing</span></div>
+        <div class="ts-tbadge"><svg><use href="#ic-bolt"/></svg><span>Electrical</span></div>
+        <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20m5-17-5 5-5-5m10 14-5-5-5 5M2 12h20M5 7l5 5-5 5m14-10-5 5 5 5"/></svg><span>HVAC</span></div>
+        <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Roofing</span></div>
+        <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/></svg><span>Carpentry</span></div>
+        <div class="ts-tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6m4 0a6 6 0 0 1 6 6v3"/></svg><span>General Contracting</span></div>
+        <div class="ts-tbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Plumbing</span></div>
+        <div class="ts-tbadge" aria-hidden="true"><svg><use href="#ic-bolt"/></svg><span>Electrical</span></div>
+        <div class="ts-tbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20m5-17-5 5-5-5m10 14-5-5-5 5M2 12h20M5 7l5 5-5 5m14-10-5 5 5 5"/></svg><span>HVAC</span></div>
+        <div class="ts-tbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Roofing</span></div>
+        <div class="ts-tbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/></svg><span>Carpentry</span></div>
+        <div class="ts-tbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6m4 0a6 6 0 0 1 6 6v3"/></svg><span>General Contracting</span></div>
+      </div>
     </div>
 
     <div class="ts-trybanner">
@@ -605,7 +671,107 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
         <strong style="font-size:15.5px;color:#0A0F1C">First time visiting TradeScribe?</strong>
         <span style="font-size:14.5px;color:#475569;margin-left:6px">Sign up in seconds to start your 7-day free trial and unlock our AI Writer, Invoice Builder, Google Review Responder &amp; CRM.</span>
       </div>
-      <button type="button" class="ts-btn ts-btn-green" style="padding:10px 18px;font-size:14px" data-act="trial">Sign Up for Free Trial &rarr;</button>
+      <button type="button" class="ts-btn ts-btn-green ts-mag" style="padding:10px 18px;font-size:14px" data-act="trial">Sign Up for Free Trial &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4B. FLAGSHIP PINNED SCROLL-SCRUBBED STORYTELLING -->
+<section class="ts-story" id="story" aria-label="Interactive Product Walkthrough">
+  <div class="ts-grid-bg" aria-hidden="true"></div>
+  <div class="ts-story-pin" id="story-pin">
+    <div class="ts-wrap" style="position:relative;z-index:2">
+      <div class="ts-st-head">
+        <span class="ts-pill" style="margin-bottom:14px"><span class="ts-dot"></span><span>Live Scroll Walkthrough</span></span>
+        <h2 style="font-size:clamp(1.85rem,3.4vw,2.7rem);font-weight:800;color:#FFF;margin-bottom:10px" class="ts-mask-h"><span class="ts-mline"><span class="ts-minner">From Truck Cab to Paid Invoice in 30 Seconds</span></span></h2>
+        <p style="font-size:16.5px;color:#94A3B8">Scroll to watch one 20-second voice note transform into an itemized quote, e-signed contract, and Stripe deposit.</p>
+      </div>
+      <div class="ts-st-grid">
+        <div class="ts-st-rail" role="tablist" aria-label="Workflow Stages">
+          <div class="ts-st-line" aria-hidden="true"><div class="ts-st-fill" id="ts-st-fill"></div></div>
+          <button type="button" class="ts-st-step ts-on" data-stage="0">
+            <div style="font-size:11.5px;font-weight:800;color:#60A5FA;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Stage 01 &middot; 0&ndash;10 sec</div>
+            <div style="font-size:18px;font-weight:800;color:#FFF;margin-bottom:4px">Record Voice Note in the Truck</div>
+            <p style="font-size:14px;color:#94A3B8">Speak the customer, labor hours, and parts naturally—even with engine noise in the background.</p>
+          </button>
+          <button type="button" class="ts-st-step" data-stage="1">
+            <div style="font-size:11.5px;font-weight:800;color:#60A5FA;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Stage 02 &middot; 11&ndash;20 sec</div>
+            <div style="font-size:18px;font-weight:800;color:#FFF;margin-bottom:4px">AI Extracts Items, Tax &amp; Contract</div>
+            <p style="font-size:14px;color:#94A3B8">TradeScribe formats clean line items, GST/HST or US sales tax, and scope-of-work terms automatically.</p>
+          </button>
+          <button type="button" class="ts-st-step" data-stage="2">
+            <div style="font-size:11.5px;font-weight:800;color:#34D399;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Stage 03 &middot; 21&ndash;30 sec</div>
+            <div style="font-size:18px;font-weight:800;color:#FFF;margin-bottom:4px">Client E-Signs &amp; Pays via Stripe</div>
+            <p style="font-size:14px;color:#94A3B8">Homeowner signs on their phone and pays by card or Apple Pay—watching your revenue update live.</p>
+          </button>
+        </div>
+
+        <div class="ts-st-stage" data-cursor="Explore">
+          <!-- Stage 1 -->
+          <div class="ts-st-frame ts-on" data-sframe="0" data-cursor="Listen">
+            <span class="ts-st-chip"><svg width="13" height="13"><use href="#ic-mic"/></svg><span>Stage 01 &middot; Voice Capture Active</span></span>
+            <div class="ts-vcard" style="margin-bottom:0">
+              <div class="ts-vhead">
+                <div class="ts-vbadge"><span class="ts-mic"><svg width="13" height="13"><use href="#ic-mic"/></svg></span><span>Field Audio &middot; Noise Filtered</span></div>
+                <span class="ts-tmr ts-tab" style="color:#34D399">REC 0:14</span>
+              </div>
+              <div class="ts-wrow">
+                <div class="ts-waves ts-playing" aria-hidden="true">
+                  <span class="ts-wb" style="animation-delay:.05s"></span><span class="ts-wb" style="animation-delay:.18s"></span><span class="ts-wb" style="animation-delay:.32s"></span><span class="ts-wb" style="animation-delay:.12s"></span><span class="ts-wb" style="animation-delay:.44s"></span><span class="ts-wb" style="animation-delay:.22s"></span><span class="ts-wb" style="animation-delay:.55s"></span><span class="ts-wb" style="animation-delay:.28s"></span><span class="ts-wb" style="animation-delay:.40s"></span><span class="ts-wb" style="animation-delay:.15s"></span><span class="ts-wb" style="animation-delay:.62s"></span><span class="ts-wb" style="animation-delay:.36s"></span><span class="ts-wb" style="animation-delay:.48s"></span><span class="ts-wb" style="animation-delay:.20s"></span>
+                </div>
+              </div>
+              <div class="ts-tr">&ldquo;Replaced 50-gallon commercial hot water tank for Mike Henderson, 3 hours licensed labor plus copper fittings and ball valve. Apply standard tax.&rdquo;</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="ts-sp ts-sp-b">Client: Mike Henderson</span>
+              <span class="ts-sp ts-sp-g">Labor: 3.0 hrs</span>
+              <span class="ts-sp ts-sp-b">Tax: Auto GST/Sales Tax</span>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="ts-st-frame" data-sframe="1">
+            <span class="ts-st-chip"><svg width="13" height="13"><use href="#ic-bolt"/></svg><span>Stage 02 &middot; AI Quote &amp; Tax Engine</span></span>
+            <div class="ts-st-wcard">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #E2E8F0">
+                <div><div style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase">Quote &amp; Scope Contract #TS-1042</div><strong style="font-size:16px">Hot Water Tank Replacement</strong></div>
+                <span class="ts-sp ts-sp-b">PDF Ready</span>
+              </div>
+              <div class="ts-irows">
+                <div class="ts-irow"><div><strong>50-Gal Commercial Tank</strong><span class="ts-isub">Supply &amp; old unit haul-away</span></div><strong class="ts-tab">$795.00</strong></div>
+                <div class="ts-irow"><div><strong>Licensed Plumbing Labor</strong><span class="ts-isub">3.0 hrs &times; $130.00/hr</span></div><strong class="ts-tab">$390.00</strong></div>
+                <div class="ts-irow"><div><strong>Copper Fittings &amp; Valve</strong><span class="ts-isub">3/4&Prime; ball valve, unions, solder</span></div><strong class="ts-tab">$135.00</strong></div>
+              </div>
+              <div class="ts-itots">
+                <div class="ts-imeta"><span>Auto GST/HST &amp; Sales Tax (12.5%)</span><span class="ts-tab">$165.00</span></div>
+                <div class="ts-itot"><strong>Total Due</strong><strong class="ts-tab" style="font-size:20px;color:#0A0F1C">$1,485.00</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="ts-st-frame" data-sframe="2">
+            <span class="ts-st-chip" style="background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.45);color:#6EE7B7"><svg width="13" height="13"><use href="#ic-chk"/></svg><span>Stage 03 &middot; E-Signed &amp; Paid via Stripe</span></span>
+            <div class="ts-st-wcard">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:.05em">Instant Stripe Deposit Confirmed</div>
+                  <div class="ts-tab" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:#0A0F1C;margin-top:2px">Paid &mdash; $1,485.00</div>
+                </div>
+                <span class="ts-paid"><svg width="13" height="13"><use href="#ic-chk"/></svg><span>Paid via Stripe</span></span>
+              </div>
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:11px;font-weight:700;color:#64748B;text-transform:uppercase">Customer E-Signature</div><svg width="124" height="24" viewBox="0 0 140 32" fill="none" style="margin-top:3px;display:block"><path d="M6 24 C16 6,26 6,30 22 C34 10,48 12,52 21 C58 14,72 18,86 15 C98 12,114 20,132 14" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+                <span style="font-size:12px;font-weight:700;color:#059669">Signed via Apple Pay</span>
+              </div>
+            </div>
+            <div class="ts-st-revbox">
+              <div><div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94A3B8">Live 30-Day Revenue</div><div style="font-size:12.5px;color:#34D399;margin-top:2px">+$1,485.00 just deposited</div></div>
+              <div class="ts-tab" id="ts-st-rev" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:#34D399">$24,850</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -615,7 +781,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   <div class="ts-wrap">
     <div class="ts-sh ts-rev">
       <span class="ts-eye">Why Contractors Switch</span>
-      <h2 class="ts-stitle">Leave the Admin Work at the Jobsite</h2>
+      <h2 class="ts-stitle ts-mask-h"><span class="ts-mline"><span class="ts-minner">Leave the Admin Work at the Jobsite</span></span></h2>
       <p class="ts-ssub">You got into the trades to build and fix things—not to wrestle with Word templates and chase unpaid bills at 9 PM.</p>
     </div>
     <div class="ts-cgrid">
@@ -678,11 +844,11 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   <div class="ts-wrap">
     <div class="ts-sh ts-rev">
       <span class="ts-eye">Built For The Field</span>
-      <h2 class="ts-stitle">Everything Your Trade Business Needs in One OS</h2>
+      <h2 class="ts-stitle ts-mask-h"><span class="ts-mline"><span class="ts-minner">Everything Your Trade Business Needs in One OS</span></span></h2>
       <p class="ts-ssub">From the first walkthrough voice note to the final Stripe deposit, TradeScribe replaces five clunky apps with one fast workflow.</p>
     </div>
     <div class="ts-bento">
-      <article class="ts-bcard ts-s7 ts-rev">
+      <article class="ts-bcard ts-s7 ts-rev" data-cursor="Explore">
         <div>
           <div class="ts-bico"><svg width="20" height="20"><use href="#ic-mic"/></svg></div>
           <h3 style="font-size:20px;font-weight:800;color:#0A0F1C;margin-bottom:8px">AI Voice-to-Invoice &amp; Quoting</h3>
@@ -693,7 +859,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
           <div class="ts-mrow"><div><strong>Furnace Blower Replacement</strong><div style="font-size:12px;color:#64748B">Sent via SMS &amp; Email &middot; Paid online</div></div><strong class="ts-tab" style="color:#059669">$965.00</strong></div>
         </div>
       </article>
-      <article class="ts-bcard ts-s5 ts-rev">
+      <article class="ts-bcard ts-s5 ts-rev" data-cursor="Explore">
         <div>
           <div class="ts-bico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
           <h3 style="font-size:20px;font-weight:800;color:#0A0F1C;margin-bottom:8px">Smart Dispatch &amp; Job Calendar</h3>
@@ -704,7 +870,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
           <div class="ts-mrow"><div><strong>11:00 &middot; 89 Maple Ave</strong><div style="font-size:12px;color:#64748B">Sam R. &middot; Main Line Repair</div></div><span class="ts-sp ts-sp-b">En Route</span></div>
         </div>
       </article>
-      <article class="ts-bcard ts-s6 ts-rev">
+      <article class="ts-bcard ts-s6 ts-rev" data-cursor="Explore">
         <div>
           <div class="ts-bico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
           <h3 style="font-size:20px;font-weight:800;color:#0A0F1C;margin-bottom:8px">Instant Contracts &amp; E-Signatures</h3>
@@ -720,7 +886,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
           </div>
         </div>
       </article>
-      <article class="ts-bcard ts-s6 ts-rev">
+      <article class="ts-bcard ts-s6 ts-rev" data-cursor="Explore">
         <div>
           <div class="ts-bico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg></div>
           <h3 style="font-size:20px;font-weight:800;color:#0A0F1C;margin-bottom:8px">Live Revenue Dashboard</h3>
@@ -735,7 +901,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
           <div class="ts-bars" aria-hidden="true"><div class="ts-barv" style="height:42%"></div><div class="ts-barv" style="height:58%"></div><div class="ts-barv" style="height:48%"></div><div class="ts-barv" style="height:72%"></div><div class="ts-barv" style="height:64%"></div><div class="ts-barv hi" style="height:94%"></div><div class="ts-barv hi" style="height:86%"></div></div>
         </div>
       </article>
-      <article class="ts-bcard ts-s5 ts-rev">
+      <article class="ts-bcard ts-s5 ts-rev" data-cursor="Explore">
         <div>
           <div class="ts-bico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <h3 style="font-size:20px;font-weight:800;color:#0A0F1C;margin-bottom:8px">Built-in Trade CRM</h3>
@@ -743,7 +909,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
         </div>
         <div class="ts-mini"><div class="ts-mrow"><div><strong>Henderson Property Mgmt</strong><div style="font-size:12px;color:#64748B">6 completed jobs &middot; Repeat client</div></div><strong class="ts-tab">$8,420</strong></div></div>
       </article>
-      <article class="ts-bcard ts-s7 ts-rev">
+      <article class="ts-bcard ts-s7 ts-rev" data-cursor="Explore">
         <div>
           <div class="ts-bico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <h3 style="font-size:20px;font-weight:800;color:#0A0F1C;margin-bottom:8px">Automated Payment Follow-Ups</h3>
@@ -776,7 +942,7 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
   <div class="ts-wrap">
     <div class="ts-sh ts-rev">
       <span class="ts-eye">Simple Pricing</span>
-      <h2 class="ts-stitle">One Landed Job Pays for the Entire Year</h2>
+      <h2 class="ts-stitle ts-mask-h"><span class="ts-mline"><span class="ts-minner">One Landed Job Pays for the Entire Year</span></span></h2>
       <p class="ts-ssub">Start with a 7-day free trial. Click any plan below—code <strong>LAUNCH30</strong> (30% off) is applied automatically at checkout.</p>
     </div>
     <div class="ts-pctrl ts-rev">
@@ -914,15 +1080,15 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
 </section>
 
 <!-- 11. FINAL HIGH-CONTRAST CTA BANNER -->
-<section class="ts-fwrap">
+<section class="ts-fwrap" id="final-cta">
   <div class="ts-wrap">
     <div class="ts-fcta ts-rev">
       <div class="ts-grid-bg" aria-hidden="true"></div>
       <div style="position:relative;z-index:2;max-width:650px;margin:0 auto">
-        <h2 style="font-size:clamp(1.85rem,3.5vw,2.7rem);font-weight:800;color:#FFF;margin-bottom:14px">Get Your Evenings Back. Start Your Free Trial Today.</h2>
+        <h2 style="font-size:clamp(1.85rem,3.5vw,2.7rem);font-weight:800;color:#FFF;margin-bottom:14px" class="ts-mask-h"><span class="ts-mline"><span class="ts-minner">Get Your Evenings Back. Start Your Free Trial Today.</span></span></h2>
         <p style="font-size:17px;color:#94A3B8;margin-bottom:28px">Turn 20-second voice notes into signed contracts and paid invoices—without touching a spreadsheet.</p>
         <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
-          <button type="button" class="ts-btn ts-btn-green ts-btn-lg" data-act="trial"><span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg></button>
+          <button type="button" class="ts-btn ts-btn-green ts-btn-lg ts-mag" data-act="trial"><span>Start 7-Day Free Trial</span><svg width="18" height="18"><use href="#ic-arr"/></svg></button>
           <button type="button" class="ts-btn ts-btn-g ts-btn-lg" data-act="login">Log In to Account</button>
         </div>
         <div style="margin-top:16px;font-size:13.5px;color:#94A3B8">Use code <strong style="color:#FFF">LAUNCH30</strong> for 30% off &middot; Cancel anytime</div>
@@ -959,6 +1125,17 @@ html.ts-mode-app.ts-from-landing #ts-back-landing{display:inline-flex}
     </div>
   </div>
 </footer>
+
+<!-- FLOATING VOICE TOUR AUDIO PILL -->
+<button type="button" class="ts-audpill" id="ts-audpill" aria-pressed="false" data-cursor="Listen">
+  <span class="ts-auddot" aria-hidden="true"></span>
+  <span class="ts-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+  <span id="ts-audlbl">Sound Off &middot; Enable Voice Tour</span>
+  <span class="ts-audch" id="ts-audch">Hero</span>
+</button>
+
+<!-- DESKTOP CUSTOM CURSOR PILL -->
+<div class="ts-cursor" id="ts-cursor" aria-hidden="true">Explore</div>
 
 <!-- MOBILE STICKY CONVERSION BAR -->
 <div class="ts-mstick" id="ts-mstick" aria-label="Quick Trial Bar">
@@ -1123,14 +1300,15 @@ $("ts-bar-x").addEventListener("click",()=>$("ts-bar").classList.add("ts-hide"))
 // Clicking any pricing card selects it visually in green
 document.querySelectorAll("[data-card]").forEach(card=>card.addEventListener("click",e=>{if(!e.target.closest("button"))highlightSelectedPlan(card.dataset.card)}));
 
-// Scroll UI
+// Scroll UI (GPU-composited transform scaleX — zero width/layout thrash)
 const nav=$("ts-nav"),hero=$("ts-hero"),prog=$("ts-prog"),mstick=$("ts-mstick");
 function onScroll(){
   const hb=hero.getBoundingClientRect().bottom;
   nav.classList.toggle("ts-light",hb<=72);
   mstick.classList.toggle("ts-show",hb<0);
   const dh=document.documentElement.scrollHeight-innerHeight;
-  prog.style.width=(dh>0?Math.min(100,Math.max(0,(scrollY/dh)*100)):0).toFixed(1)+"%";
+  const r=dh>0?Math.min(1,Math.max(0,scrollY/dh)):0;
+  prog.style.transform="scaleX("+r.toFixed(4)+")";
 }
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
@@ -1378,6 +1556,289 @@ function syncLiveAppPricing(){
 }
 setInterval(syncLiveAppPricing,400);
 renderPrice();
+
+// =========================================================================
+// 1. AUDIO GUIDE PROVIDER + INTERACTIVE "PLAY 10-SEC SAMPLE JOB NOTE"
+// =========================================================================
+const AudioGuideProvider=(()=>{
+  const TRACKS={
+    "ts-hero":{src:"/audio/hero-intro.mp3",label:"Hero"},
+    "story":{src:"/audio/demo-walkthrough.mp3",label:"Walkthrough"},
+    "final-cta":{src:"/audio/closing-cta.mp3",label:"Offer"}
+  };
+  let enabled=false,activeSec="ts-hero",bgAudio=null,sampleAudio=null,samplePlaying=false,sampleTimers=[];
+  const audCache={};
+  const pill=$("ts-audpill"),lbl=$("ts-audlbl"),chEl=$("ts-audch");
+  const sampleBtn=$("ts-play-sample"),sampleLbl=$("ts-sample-lbl"),wavesEl=$("ts-waves");
+
+  function getAudio(src){
+    if(audCache[src]===false)return null;
+    if(!audCache[src]){
+      const a=new Audio();a.preload="none";a.src=src;a.volume=0;
+      a.addEventListener("error",()=>{audCache[src]=false});
+      audCache[src]=a;
+    }
+    return audCache[src]||null;
+  }
+  function fadeVol(a,to,ms,done){
+    if(!a){if(done)done();return}
+    const from=a.volume,t0=performance.now();
+    function step(now){
+      const p=Math.min(1,(now-t0)/ms);
+      try{a.volume=Math.max(0,Math.min(1,from+(to-from)*p))}catch(e){}
+      if(p<1)requestAnimationFrame(step);
+      else if(done)done();
+    }
+    requestAnimationFrame(step);
+  }
+  function crossfadeTo(secId){
+    activeSec=secId;
+    const meta=TRACKS[secId];
+    if(chEl&&meta)chEl.textContent=meta.label;
+    if(!enabled||samplePlaying||!meta)return;
+    const next=getAudio(meta.src);
+    if(bgAudio&&bgAudio!==next){
+      const prev=bgAudio;
+      fadeVol(prev,0,300,()=>{try{prev.pause()}catch(e){}});
+    }
+    bgAudio=next;
+    if(next){
+      try{
+        const pr=next.play();
+        if(pr&&typeof pr.then==="function")pr.then(()=>fadeVol(next,.88,300)).catch(()=>{});
+      }catch(e){}
+    }
+  }
+  function pauseBgForSample(){
+    if(bgAudio){const p=bgAudio;fadeVol(p,0,220,()=>{try{p.pause()}catch(e){}})}
+  }
+  function resumeBgAfterSample(){
+    if(enabled&&!samplePlaying)crossfadeTo(activeSec);
+  }
+  function stopSample(){
+    samplePlaying=false;
+    sampleTimers.forEach(clearTimeout);sampleTimers=[];
+    if(sampleAudio){try{sampleAudio.pause();sampleAudio.currentTime=0}catch(e){}}
+    if(sampleBtn)sampleBtn.classList.remove("ts-on");
+    if(sampleLbl)sampleLbl.textContent="Play 10-Sec Sample Job Note";
+    if(wavesEl)wavesEl.classList.remove("ts-playing");
+    resumeBgAfterSample();
+  }
+  function playSample(){
+    if(samplePlaying){stopSample();return}
+    samplePlaying=true;
+    pauseBgForSample();
+    if(sampleBtn)sampleBtn.classList.add("ts-on");
+    if(sampleLbl)sampleLbl.textContent="■ Playing Sample Job Note...";
+    if(wavesEl)wavesEl.classList.add("ts-playing");
+    document.querySelectorAll(".ts-dtab").forEach(x=>x.classList.remove("ts-on"));
+    const plTab=document.querySelector('[data-preset="plumbing"]');if(plTab)plTab.classList.add("ts-on");
+    $("ts-tryf").classList.remove("ts-open");
+    curDemo=PRESETS.plumbing;docType="invoice";
+    document.querySelectorAll("[data-doctype]").forEach(x=>x.classList.toggle("ts-on",x.dataset.doctype==="invoice"));
+    drawInv(curDemo);
+    const rows=Array.from(document.querySelectorAll("#ts-irows .ts-irow"));
+    rows.forEach(r=>r.classList.add("ts-row-hid"));
+    const badge=$("ts-ibadge");if(badge)badge.style.opacity="0";
+    $("ts-isub").textContent="$0.00";$("ts-itax").textContent="$0.00";$("ts-itot").textContent="$0.00";
+    $("ts-dtr").textContent="";
+    $("ts-dpill").innerHTML='<svg width="13" height="13"><use href="#ic-bolt"/></svg><span>Listening &amp; Extracting...</span>';
+
+    const sa=getAudio("/audio/sample-job-note.mp3");
+    sampleAudio=sa;
+    if(sa){
+      try{sa.currentTime=0;sa.volume=.95;sa.onended=()=>stopSample();const pr=sa.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
+    }
+    const words=curDemo.tr.split(" ");
+    words.forEach((wd,i)=>sampleTimers.push(setTimeout(()=>{
+      $("ts-dtr").textContent+=(i?" ":"")+wd;
+      const s=Math.min(10,Math.ceil(((i+1)/words.length)*10));
+      $("ts-dtmr").textContent="0:"+(s<10?"0"+s:s);
+    },i*240)));
+    rows.forEach((r,i)=>sampleTimers.push(setTimeout(()=>r.classList.remove("ts-row-hid"),2400+i*1200)));
+    sampleTimers.push(setTimeout(()=>{
+      $("ts-isub").textContent="$1,320.00";$("ts-itax").textContent="$165.00";$("ts-itot").textContent="$1,485.00";
+      $("ts-dpill").innerHTML='<svg width="13" height="13"><use href="#ic-bolt"/></svg><span>Generated in 2.1s</span>';
+    },6400));
+    sampleTimers.push(setTimeout(()=>{if(badge)badge.style.opacity="1"},7600));
+    sampleTimers.push(setTimeout(()=>{if(samplePlaying&&(!sampleAudio||sampleAudio.paused||sampleAudio.ended))stopSample()},10500));
+  }
+
+  if(pill){
+    pill.addEventListener("click",()=>{
+      enabled=!enabled;
+      pill.classList.toggle("ts-on",enabled);
+      pill.setAttribute("aria-pressed",enabled?"true":"false");
+      if(lbl)lbl.textContent=enabled?"Sound On":"Sound Off · Enable Voice Tour";
+      if(enabled){crossfadeTo(activeSec)}
+      else if(bgAudio){const p=bgAudio;fadeVol(p,0,300,()=>{try{p.pause()}catch(e){}})}
+    });
+  }
+  if(sampleBtn)sampleBtn.addEventListener("click",playSample);
+
+  let secIO=null;
+  if("IntersectionObserver"in window){
+    secIO=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting&&en.intersectionRatio>=0.45&&TRACKS[en.target.id]){
+          if(en.target.id!==activeSec)crossfadeTo(en.target.id);
+        }
+      });
+    },{threshold:[0.45]});
+    Object.keys(TRACKS).forEach(id=>{const el=$(id);if(el)secIO.observe(el)});
+  }
+  return{
+    destroy(){
+      stopSample();
+      if(bgAudio){try{bgAudio.pause()}catch(e){}}
+      if(secIO)secIO.disconnect();
+    }
+  };
+})();
+
+// =========================================================================
+// 2. PINNED STORY STAGE HELPER (Works with GSAP ScrollTrigger + Click Rail)
+// =========================================================================
+const stSteps=Array.from(document.querySelectorAll("[data-stage]"));
+const stFrames=Array.from(document.querySelectorAll("[data-sframe]"));
+const stFill=$("ts-st-fill"),stRev=$("ts-st-rev");
+function setStoryProgress(progVal){
+  const p=Math.max(0,Math.min(1,progVal));
+  const idx=p<0.34?0:(p<0.67?1:2);
+  if(stFill)stFill.style.transform="scaleY("+(0.12+p*0.88).toFixed(4)+")";
+  stSteps.forEach((s,i)=>s.classList.toggle("ts-on",i===idx));
+  stFrames.forEach((f,i)=>f.classList.toggle("ts-on",i===idx));
+  if(stRev){
+    const sub=Math.max(0,Math.min(1,(p-0.67)/0.33));
+    const val=Math.round(23365+1485*sub);
+    stRev.textContent="$"+val.toLocaleString("en-US");
+  }
+}
+stSteps.forEach(btn=>btn.addEventListener("click",()=>{
+  const i=+btn.dataset.stage;
+  setStoryProgress(i===0?0.15:(i===1?0.5:0.95));
+}));
+
+// =========================================================================
+// 3. SMOOTH SCROLL PROVIDER (SINGLE RAF LOOP: LENIS + GSAP SCROLLTRIGGER)
+//    + MASKED HEADLINES + MAGNETIC CTAs + DESKTOP QUICKTO CURSOR PILL
+// =========================================================================
+(async function initMotionEngine(){
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePtr=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isTouch=("ontouchstart"in window)||navigator.maxTouchPoints>0;
+  let lenis=null,gsap=null,ScrollTrigger=null,rafTick=null,stInstances=[];
+
+  try{
+    const [lenisMod,gsapMod,stMod]=await Promise.all([
+      import("https://cdn.jsdelivr.net/npm/lenis@1.1.20/+esm"),
+      import("https://cdn.jsdelivr.net/npm/gsap@3.12.7/+esm"),
+      import("https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger/+esm")
+    ]);
+    const Lenis=lenisMod.default||lenisMod.Lenis;
+    gsap=gsapMod.default||gsapMod.gsap;
+    ScrollTrigger=stMod.default||stMod.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    if(!reduced&&!isTouch&&Lenis){
+      document.documentElement.style.scrollBehavior="auto";
+      lenis=new Lenis({duration:1.12,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,smoothTouch:false});
+      lenis.on("scroll",()=>{ScrollTrigger.update();onScroll()});
+      rafTick=time=>lenis.raf(time*1000);
+      gsap.ticker.add(rafTick);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click",e=>{
+        const href=a.getAttribute("href");
+        if(!href||href==="#"){
+          e.preventDefault();
+          if(lenis)lenis.scrollTo(0);else window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+          return;
+        }
+        const target=document.querySelector(href);
+        if(target){
+          e.preventDefault();
+          setMenu(false);
+          if(lenis)lenis.scrollTo(target,{offset:-72});
+          else target.scrollIntoView({behavior:reduced?"auto":"smooth"});
+        }
+      });
+    });
+
+    if(!reduced){
+      const heroLines=document.querySelectorAll(".ts-h1 .ts-minner");
+      if(heroLines.length){
+        gsap.fromTo(heroLines,{y:"105%"},{y:"0%",duration:1.05,ease:"power4.out",stagger:0.08,delay:0.08});
+      }
+      document.querySelectorAll(".ts-mask-h").forEach(h=>{
+        const inners=h.querySelectorAll(".ts-minner");
+        if(!inners.length)return;
+        const tw=gsap.fromTo(inners,{y:"105%"},{
+          y:"0%",duration:.95,ease:"power4.out",stagger:0.08,
+          scrollTrigger:{trigger:h,start:"top 86%",once:true}
+        });
+        if(tw.scrollTrigger)stInstances.push(tw.scrollTrigger);
+      });
+
+      const mm=gsap.matchMedia();
+      mm.add("(min-width: 961px)",()=>{
+        const pinEl=$("story-pin");
+        if(!pinEl)return;
+        const st=ScrollTrigger.create({
+          trigger:pinEl,start:"top top",end:"+=2200",pin:true,scrub:1,anticipatePin:1,
+          onUpdate:self=>setStoryProgress(self.progress)
+        });
+        stInstances.push(st);
+        return()=>st.kill();
+      });
+
+      if(finePtr){
+        document.querySelectorAll(".ts-mag").forEach(btn=>{
+          btn.addEventListener("mousemove",e=>{
+            const r=btn.getBoundingClientRect();
+            const dx=(e.clientX-(r.left+r.width/2))*0.2;
+            const dy=(e.clientY-(r.top+r.height/2))*0.24;
+            gsap.to(btn,{x:dx,y:dy,duration:0.28,ease:"power3.out",overwrite:"auto"});
+          });
+          btn.addEventListener("mouseleave",()=>{
+            gsap.to(btn,{x:0,y:0,duration:0.55,ease:"elastic.out(1, 0.45)",overwrite:"auto"});
+          });
+        });
+
+        const curEl=$("ts-cursor");
+        if(curEl){
+          const xTo=gsap.quickTo(curEl,"x",{duration:0.2,ease:"power3"});
+          const yTo=gsap.quickTo(curEl,"y",{duration:0.2,ease:"power3"});
+          addEventListener("mousemove",e=>{
+            xTo(e.clientX+14);yTo(e.clientY+14);
+            const hit=e.target&&e.target.closest?e.target.closest("[data-cursor]"):null;
+            if(hit){
+              const lbl=hit.getAttribute("data-cursor");
+              curEl.textContent=lbl;
+              curEl.classList.add("ts-show");
+              curEl.classList.toggle("ts-listen",lbl==="Listen");
+            }else{
+              curEl.classList.remove("ts-show","ts-listen");
+            }
+          },{passive:true});
+          document.addEventListener("mouseleave",()=>curEl.classList.remove("ts-show","ts-listen"));
+        }
+      }
+    }
+
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger&&ScrollTrigger.refresh());
+    addEventListener("load",()=>ScrollTrigger&&ScrollTrigger.refresh(),{once:true});
+  }catch(e){}
+
+  addEventListener("pagehide",()=>{
+    try{AudioGuideProvider.destroy()}catch(e){}
+    try{if(gsap&&rafTick)gsap.ticker.remove(rafTick)}catch(e){}
+    try{if(lenis)lenis.destroy()}catch(e){}
+    try{stInstances.forEach(s=>s&&s.kill&&s.kill())}catch(e){}
+  });
+})();
 </script>
 </body>
 </html>
