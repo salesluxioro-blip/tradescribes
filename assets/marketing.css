@@ -805,3 +805,19 @@ body.ts-static-page{
 .ts-exp-str{text-decoration:line-through;color:#7C7974!important;margin-right:4px}
 .ts-exp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#64625E;padding-top:12px;border-top:1px solid rgba(20,20,20,.10)}
 .ts-exp-out{background:transparent;border:none;color:#1B4332;font-weight:700;cursor:pointer;text-decoration:underline;font-size:12.5px;padding:6px 0}
+
+/* Live Custom Invoice Preview Action Bar & Mic Button */
+.ts-inv-act{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+.ts-inv-pdf-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;
+  padding:8px 14px;border-radius:8px;background:var(--brg-soft);color:var(--brg)!important;
+  border:1px solid rgba(27,67,50,.28);font-size:13px;font-weight:700;text-align:center;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.ts-inv-pdf-btn:hover{background:var(--brg);color:#FFF!important;border-color:var(--brg)}
+.ts-trymic{
+  flex:0 0 44px;width:44px;min-height:44px;border-radius:8px;
+  background:var(--paper)!important;border:1.5px solid var(--border-strong)!important;
+  color:var(--brg)!important;display:inline-flex;align-items:center;justify-content:center;
+}
+.ts-trymic.ts-rec{background:#DC2626!important;border-color:#DC2626!important;color:#FFF!important}

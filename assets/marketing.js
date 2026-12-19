@@ -370,15 +370,40 @@ let demoTimers = [];
 
 const fmtMoney = (v) => "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+function buildSampleInvoiceUrl(d) {
+  try {
+    const payload = {
+      title: String(d.title || "Service Invoice").replace(/\s*\(Example\)\s*$/i, ""),
+      client: String(d.client || "Valued Client").replace(/\s*\(Example(?: Client)?\)\s*$/i, ""),
+      scope: d.transcript || "",
+      docNum: d.docNum || "INV-1042",
+      taxRate: typeof d.taxRate === "number" ? d.taxRate : 5,
+      items: (d.items || []).map((i) => ({
+        n: i.n,
+        s: i.s || "Itemized from job note",
+        qty: typeof i.qty === "number" ? i.qty : 1,
+        rate: typeof i.rate === "number" ? i.rate : i.a
+      }))
+    };
+    const json = JSON.stringify(payload);
+    const b64 = btoa(unescape(encodeURIComponent(json)));
+    return "/sample-invoice-template.html#data=" + encodeURIComponent(b64);
+  } catch (e) {
+    return "/sample-invoice-template.html";
+  }
+}
+
 function drawInv(d) {
   if (!$("ts-irows")) return;
+  const taxRate = typeof d.taxRate === "number" ? d.taxRate : 12.5;
   const sub = d.items.reduce((s, i) => s + i.a, 0);
-  const tax = Math.round(sub * 12.5) / 100;
+  const tax = Math.round(sub * taxRate) / 100;
+  const isCustom = !!d.isCustom;
   const meta = docType === "quote"
-    ? { p: "Example Quote #", sub: "Valid 14 days", b: "Example Quote", tl: "Estimated Total" }
+    ? { p: isCustom ? "Sample Quote #" : "Example Quote #", sub: "Valid 14 days", b: isCustom ? "Live Sample Quote" : "Example Quote", tl: "Estimated Total" }
     : docType === "contract"
-      ? { p: "Example Contract #", sub: "Scope & Warranty", b: "E-Sign Example", tl: "Contract Value" }
-      : { p: "Example Invoice #", sub: "Due on Receipt", b: "Example Stripe Link", tl: "Total (Example)" };
+      ? { p: isCustom ? "Sample Contract #" : "Example Contract #", sub: "Scope & Warranty", b: isCustom ? "Live E-Sign Sample" : "E-Sign Example", tl: "Contract Value" }
+      : { p: isCustom ? "Sample Invoice #" : "Example Invoice #", sub: "Due on Receipt", b: isCustom ? "Ready to Print / PDF" : "Example Stripe Link", tl: isCustom ? "Total Due" : "Total (Example)" };
   if ($("ts-dj")) $("ts-dj").textContent = d.jobLabel;
   if ($("ts-inum")) $("ts-inum").textContent = meta.p + d.docNum;
   if ($("ts-itit")) $("ts-itit").textContent = d.title;
@@ -390,8 +415,170 @@ function drawInv(d) {
     `<div class="ts-irow"><div><strong>${esc(i.n)}</strong><span class="ts-isub">${esc(i.s)}</span></div><strong class="ts-tab">${fmtMoney(i.a)}</strong></div>`
   ).join("");
   if ($("ts-isub")) $("ts-isub").textContent = fmtMoney(sub);
-  if ($("ts-itax")) $("ts-itax").textContent = fmtMoney(tax);
+  const taxEl = $("ts-itax");
+  if (taxEl) {
+    taxEl.textContent = fmtMoney(tax);
+    const taxLbl = taxEl.previousElementSibling;
+    if (taxLbl) taxLbl.textContent = isCustom ? `Tax (${taxRate}% GST/Sales Tax)` : `Tax (Example ${taxRate}%)`;
+  }
   if ($("ts-itot")) $("ts-itot").textContent = fmtMoney(sub + tax);
+
+  // Add/update real "Open Proper Printable Invoice (1 Free Sample)" action bar
+  const invBox = $("ts-dinv");
+  if (invBox) {
+    let act = $("ts-inv-act");
+    if (!act) {
+      act = document.createElement("div");
+      act.id = "ts-inv-act";
+      act.className = "ts-inv-act";
+      invBox.appendChild(act);
+    }
+    const href = buildSampleInvoiceUrl(d);
+    act.innerHTML = `<a href="${esc(href)}" target="_blank" rel="noopener" class="ts-inv-pdf-btn">Create Proper Printable Invoice (PDF) &rarr;</a>`;
+  }
+}
+
+function titleCase(str) {
+  return String(str || "")
+    .trim()
+    .replace(/^[-:•,.\s]+|[-:•,.\s]+$/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function parseCustomJobNote(rawInput) {
+  const original = String(rawInput || "").trim();
+  let work = original;
+
+  // 1. Extract optional tax rate (e.g. "no tax", "13% hst", "8.5% tax")
+  let taxRate = 5;
+  if (/\bno\s+tax\b|\btax\s*0%?\b/i.test(work)) {
+    taxRate = 0;
+    work = work.replace(/\bno\s+tax\b|\btax\s*0%?/gi, " ");
+  } else {
+    const tm = work.match(/(\d+(?:\.\d+)?)\s*%\s*(?:gst|hst|pst|vat|sales\s*tax|tax)?/i) ||
+               work.match(/(?:gst|hst|pst|vat|tax)\s*(?:at|of|:)?\s*(\d+(?:\.\d+)?)\s*%?/i);
+    if (tm && tm[1]) {
+      const parsedTax = parseFloat(tm[1]);
+      if (isFinite(parsedTax) && parsedTax >= 0 && parsedTax <= 30) {
+        taxRate = parsedTax;
+        work = work.replace(tm[0], " ");
+      }
+    }
+  }
+
+  // 2. Extract optional client name ("for Mike", "for Sarah Patel")
+  let client = "Valued Client";
+  const clMatch = work.match(/\bfor\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/);
+  if (clMatch && clMatch[1] && !/^(?:Labor|Materials|Parts|Tax|Hours|Total)$/i.test(clMatch[1])) {
+    client = clMatch[1];
+    work = work.replace(clMatch[0], " ");
+  }
+
+  // 3. Split into natural item segments (commas, semicolons, newlines, "and", "plus", "&", "+")
+  const rawParts = work
+    .split(/(?:,|;|\n|\s+\+\s+|\s+plus\s+|\s+and\s+|\s*&\s*)/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  // Further split unpunctuated pairs like "stair 20 nuts 10" into ["stair 20", "nuts 10"]
+  const parts = [];
+  rawParts.forEach((seg) => {
+    const multi = seg.match(/[a-zA-Z][a-zA-Z0-9\s'"/-]*?\s+\$?\d+(?:,\d{3})*(?:\.\d{1,2})?(?=\s+[a-zA-Z]|$)/g);
+    if (multi && multi.length >= 2 && !/\b(?:hr|hrs|hour|hours|at|@|x|×)\b/i.test(seg)) {
+      multi.forEach((m) => parts.push(m.trim()));
+    } else {
+      parts.push(seg);
+    }
+  });
+
+  const items = [];
+  const parseNum = (s) => parseFloat(String(s || "").replace(/,/g, ""));
+
+  parts.forEach((seg) => {
+    // Pattern A: Hours + optional hourly rate ("3 hrs labor at $120", "2.5 hours @ 100", "2 hrs labor")
+    const hrM = seg.match(/(\d+(?:\.\d+)?)\s*(?:hr|hrs|hour|hours)\b/i);
+    if (hrM) {
+      const hrs = parseNum(hrM[1]);
+      const rateM = seg.match(/(?:at|@|\$)\s*\$?(\d+(?:,\d{3})*(?:\.\d{1,2})?)(?:\s*\/?\s*(?:hr|hour))?/i);
+      const rate = rateM ? parseNum(rateM[1]) : 125;
+      const amt = Math.round(hrs * rate * 100) / 100;
+      const labelClean = seg
+        .replace(hrM[0], "")
+        .replace(rateM ? rateM[0] : "", "")
+        .replace(/\b(?:per\s*hr|\/hr|\/hour|each|of|for)\b/gi, "")
+        .trim();
+      items.push({
+        n: titleCase(labelClean || "Field Labor"),
+        s: `${hrs} hrs × ${fmtMoney(rate)}/hr`,
+        qty: hrs,
+        rate,
+        a: amt
+      });
+      return;
+    }
+
+    // Pattern B: Qty × unit price ("4 switches at $15", "3 pipes x 40", "2 valves @ $35")
+    const qtyM = seg.match(/^(\d+(?:\.\d+)?)\s+(.+?)\s+(?:at|@|x|×)\s*\$?(\d+(?:,\d{3})*(?:\.\d{1,2})?)\b/i);
+    if (qtyM) {
+      const qty = parseNum(qtyM[1]);
+      const name = titleCase(qtyM[2]);
+      const rate = parseNum(qtyM[3]);
+      const amt = Math.round(qty * rate * 100) / 100;
+      items.push({ n: name || "Line Item", s: `${qty} × ${fmtMoney(rate)}`, qty, rate, a: amt });
+      return;
+    }
+
+    // Pattern C: Item name + price (with or without $, either "stair 20", "stair $20", or "$20 stair")
+    const endPrice = seg.match(/^(.+?)\s+(?:is|was|for|costs?|:|=|-)?\s*\$?(\d+(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:dollars?|bucks?|usd|cad|gbp)?$/i);
+    const startPrice = seg.match(/^\$?(\d+(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)?\s+(?:for\s+)?(.+)$/i);
+    if (endPrice) {
+      const name = titleCase(endPrice[1].replace(/^(?:installed|replaced|fixed|repaired|supply|supplied|added|did|a|an|the)\s+/i, ""));
+      const amt = parseNum(endPrice[2]);
+      if (isFinite(amt) && amt > 0) {
+        items.push({ n: name || "Service Item", s: "Extracted from your note", qty: 1, rate: amt, a: amt });
+        return;
+      }
+    } else if (startPrice) {
+      const amt = parseNum(startPrice[1]);
+      const name = titleCase(startPrice[2].replace(/^(?:installed|replaced|fixed|repaired|supply|supplied|added|did|a|an|the)\s+/i, ""));
+      if (isFinite(amt) && amt > 0) {
+        items.push({ n: name || "Service Item", s: "Extracted from your note", qty: 1, rate: amt, a: amt });
+        return;
+      }
+    }
+  });
+
+  // Fallback if visitor typed text with no numbers at all
+  if (items.length === 0) {
+    const anyNums = original.match(/\d+(?:,\d{3})*(?:\.\d{1,2})?/g);
+    if (anyNums && anyNums.length) {
+      anyNums.forEach((n, idx) => {
+        const amt = parseNum(n);
+        if (isFinite(amt) && amt > 0) {
+          items.push({ n: idx === 0 ? titleCase(original.replace(/\d+(?:,\d{3})*(?:\.\d{1,2})?/g, "").trim() || "Job Item") : `Item ${idx + 1}`, s: "Extracted from your note", qty: 1, rate: amt, a: amt });
+        }
+      });
+    } else {
+      items.push({ n: titleCase(original.slice(0, 48) || "Custom Service Job"), s: "Add a dollar amount (e.g. 'stair 20 and nuts 10') to calculate totals", qty: 1, rate: 0, a: 0 });
+    }
+  }
+
+  const summaryTitle = items.length <= 2
+    ? items.map((i) => i.n).join(" & ")
+    : `${items[0].n}, ${items[1].n} + ${items.length - 2} more`;
+
+  return {
+    jobLabel: "Your Custom Job Note · Live Preview",
+    duration: "0:06",
+    transcript: original,
+    docNum: "1042",
+    title: summaryTitle,
+    client,
+    taxRate,
+    isCustom: true,
+    items
+  };
 }
 
 function runDemo(d) {
@@ -404,8 +591,8 @@ function runDemo(d) {
   inv.classList.add("ts-gen");
   tr.textContent = "";
   const words = curDemo.transcript.split(" ");
-  words.forEach((wd, i) => demoTimers.push(setTimeout(() => { tr.textContent += (i ? " " : "") + wd; }, i * 38)));
-  demoTimers.push(setTimeout(() => { drawInv(curDemo); inv.classList.remove("ts-gen"); }, words.length * 38 + 160));
+  words.forEach((wd, i) => demoTimers.push(setTimeout(() => { tr.textContent += (i ? " " : "") + wd; }, i * 32)));
+  demoTimers.push(setTimeout(() => { drawInv(curDemo); inv.classList.remove("ts-gen"); }, words.length * 32 + 120));
 }
 
 document.querySelectorAll("[data-preset]").forEach((t) => t.addEventListener("click", () => {
@@ -424,6 +611,7 @@ $("ts-trybtn")?.addEventListener("click", () => {
   document.querySelectorAll(".ts-dtab").forEach((x) => x.classList.remove("ts-on"));
   $("ts-trybtn").classList.add("ts-on");
   $("ts-tryf")?.classList.add("ts-open");
+  if ($("ts-tryin")) $("ts-tryin").placeholder = "e.g. stair 20 and nuts 10, 2 hrs labor at 120";
   $("ts-tryin")?.focus();
 });
 $("ts-rep")?.addEventListener("click", () => runDemo());
@@ -431,27 +619,43 @@ $("ts-tryf")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const c = ($("ts-tryin").value || "").trim();
   if (!c) return;
-  const h = (c.match(/(\d+(?:\.\d+)?)\s*(?:hr|hrs|hour|hours)/i) || [])[1];
-  const p = (c.match(/\$\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)/) || [])[1];
-  const cl = (c.match(/\bfor\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/) || [])[1];
-  const hrs = h ? parseFloat(h) : 2.5;
-  const lab = Math.round(hrs * 12500) / 100;
-  const tot = p ? parseFloat(p.replace(/,/g, "")) : lab + 420;
-  const mat = Math.max(95, Math.round((tot - lab) * 100) / 100);
-  const ti = c.replace(/\bfor\s+[A-Za-z\s]+.*$/i, "").slice(0, 42).trim() || "Custom Service Job";
-  runDemo({
-    jobLabel: "Example Job Note · Custom",
-    duration: "0:09",
-    transcript: c,
-    docNum: "EX-LIVE",
-    title: ti[0].toUpperCase() + ti.slice(1) + " (Example)",
-    client: (cl || "Sample Client") + " (Example)",
-    items: [
-      { n: "Materials & Parts", s: "Auto-extracted from note", a: mat },
-      { n: "Field Labor", s: `${hrs} hrs × $125.00/hr`, a: lab }
-    ]
-  });
+  runDemo(parseCustomJobNote(c));
 });
+
+// Optional live microphone voice button inside Try Your Own Note (when browser supports SpeechRecognition)
+(function initVoiceTryBtn() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const form = $("ts-tryf");
+  const inp = $("ts-tryin");
+  if (!SR || !form || !inp || $("ts-trymic")) return;
+  const micBtn = document.createElement("button");
+  micBtn.type = "button";
+  micBtn.id = "ts-trymic";
+  micBtn.className = "ts-trymic";
+  micBtn.title = "Speak your job note";
+  micBtn.setAttribute("aria-label", "Speak your job note");
+  micBtn.innerHTML = '<svg width="16" height="16" aria-hidden="true"><use href="#ic-mic"/></svg>';
+  form.insertBefore(micBtn, inp);
+  let rec = null;
+  micBtn.addEventListener("click", () => {
+    if (rec) { try { rec.stop(); } catch (e) {} rec = null; micBtn.classList.remove("ts-rec"); return; }
+    rec = new SR();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    micBtn.classList.add("ts-rec");
+    rec.onresult = (ev) => {
+      const spoken = ev.results?.[0]?.[0]?.transcript || "";
+      if (spoken) {
+        inp.value = spoken;
+        runDemo(parseCustomJobNote(spoken));
+      }
+    };
+    rec.onerror = () => { micBtn.classList.remove("ts-rec"); rec = null; };
+    rec.onend = () => { micBtn.classList.remove("ts-rec"); rec = null; };
+    try { rec.start(); } catch (e) { micBtn.classList.remove("ts-rec"); rec = null; }
+  });
+})();
 
 /* --------------------------------------------------------------------------
    6. SECONDARY LEAD CAPTURE FORM (Validation + Honeypot + UTM + Lead Event)
