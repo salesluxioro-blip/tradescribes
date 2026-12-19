@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Contractor Invoice Template (Editable &amp; Printable PDF) — TradeScribes</title>
+<meta name="description" content="Free editable and printable trade contractor invoice template with labor, materials, GST/HST or US sales tax, and payment terms. Powered by TradeScribes." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  :root{--bg:#F7F6F2;--paper:#FFFFFF;--ink:#141414;--stone:#64625E;--brg:#1B4332;--line:rgba(20,20,20,.12)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5;padding-bottom:64px}
+  .topbar{background:var(--ink);color:#F7F6F2;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  .topbar-msg{font-size:14px}
+  .topbar-msg strong{color:#86EFAC}
+  .topbar-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:7px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:none}
+  .btn-g{background:var(--brg);color:#FFF}
+  .btn-w{background:#FFF;color:var(--ink)}
+  .btn-o{background:transparent;color:#F7F6F2;border:1px solid rgba(255,255,255,.32)}
+  .wrap{max-width:860px;margin:28px auto 0;padding:0 16px}
+  .tip{background:#EBF2EE;border:1px solid rgba(27,67,50,.22);color:var(--brg);padding:12px 16px;border-radius:10px;font-size:13.5px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:42px 44px;box-shadow:0 20px 50px -24px rgba(20,20,20,.18)}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+  .co-name{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+  .co-meta{font-size:13.5px;color:var(--stone);line-height:1.6}
+  .inv-badge{text-align:right}
+  .inv-title{font-size:32px;font-weight:800;letter-spacing:.06em;color:var(--brg);margin:0 0 8px}
+  .meta-grid{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:13.5px;justify-content:end}
+  .meta-grid span:nth-child(odd){color:var(--stone);font-weight:600}
+  .bill-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}
+  .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brg);margin-bottom:6px}
+  .box{font-size:14px;line-height:1.65}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px}
+  th{text-align:left;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--stone);padding:10px 10px;border-bottom:1.5px solid var(--ink)}
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  .item-sub{display:block;font-size:12px;color:var(--stone);margin-top:2px}
+  .totals{max-width:320px;margin-left:auto;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+  .trow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .trow.grand{padding-top:12px;margin-top:6px;border-top:2px solid var(--ink);font-size:20px;font-weight:800;color:var(--brg)}
+  .tax-in{width:64px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;font-size:13px;text-align:right}
+  .notes{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;gap:24px;font-size:13.5px;color:var(--stone)}
+  [contenteditable="true"]{outline:none;border-radius:4px;transition:background .15s}
+  [contenteditable="true"]:hover{background:rgba(27,67,50,.06)}
+  [contenteditable="true"]:focus{background:#EBF2EE;box-shadow:0 0 0 2px rgba(27,67,50,.28)}
+  .row-acts{display:flex;gap:8px;margin-bottom:14px}
+  .sm-btn{padding:6px 12px;font-size:12.5px;font-weight:700;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+  .del-btn{border:none;background:transparent;color:#B91C1C;font-weight:700;cursor:pointer;padding:2px 6px}
+  .foot-cta{margin-top:24px;background:var(--ink);color:#F7F6F2;border-radius:14px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  @media(max-width:680px){.sheet{padding:24px 18px}.bill-grid,.notes{grid-template-columns:1fr}.inv-badge{text-align:left}.meta-grid{justify-content:start}}
+  @media print{
+    body{background:#FFF;padding:0}
+    .topbar,.tip,.row-acts,.del-col,.foot-cta{display:none!important}
+    .wrap{margin:0;padding:0;max-width:100%}
+    .sheet{border:none;box-shadow:none;padding:12px}
+    .tax-in{border:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-msg"><strong>Free Trade Invoice Template</strong> &mdash; Click any text below to edit, then print or save as PDF.</div>
+  <div class="topbar-acts">
+    <button type="button" class="btn btn-w" onclick="window.print()">Print / Save PDF</button>
+    <a href="https://www.tradescribes.com/" class="btn btn-g">Generate by Voice (7 Days Free) &rarr;</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tip">
+    <span><strong>Tip:</strong> Every field below is editable. Change your company details, line items, or tax rate, then click <strong>Print / Save PDF</strong>.</span>
+    <a href="https://www.tradescribes.com/#demo" style="color:var(--brg);font-weight:700;text-decoration:underline">Watch 52-Sec App Demo &rarr;</a>
+  </div>
+
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <div class="co-name" contenteditable="true">NorthStar Plumbing &amp; Mechanical</div>
+        <div class="co-meta" contenteditable="true">
+          123 Trade Way, Surrey, BC V3W 1A1<br />
+          Phone: (604) 555-0192 &middot; Email: billing@yourtradecompany.com<br />
+          GST/HST / License #: 12345 6789 RT0001
+        </div>
+      </div>
+      <div class="inv-badge">
+        <div class="inv-title">INVOICE</div>
+        <div class="meta-grid">
+          <span>Invoice #:</span><span contenteditable="true">INV-1042</span>
+          <span>Issue Date:</span><span contenteditable="true" id="inv-date">Dec 18, 2026</span>
+          <span>Payment Terms:</span><span contenteditable="true">Due on Receipt</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bill-grid">
+      <div>
+        <div class="lbl">Bill To</div>
+        <div class="box" contenteditable="true">
+          <strong>Mike Henderson</strong><br />
+          418 Oakridge Drive<br />
+          mike@hendersonhomes.ca &middot; (604) 555-0148
+        </div>
+      </div>
+      <div>
+        <div class="lbl">Job Site &amp; Scope</div>
+        <div class="box" contenteditable="true">
+          <strong>50-Gallon Hot Water Tank Replacement</strong><br />
+          Removed failed unit, installed commercial 50-gal tank with new copper shut-off valve, pressure tested, and hauled away old unit.
+        </div>
+      </div>
+    </div>
+
+    <div class="row-acts">
+      <button type="button" class="sm-btn" id="add-row">+ Add Line Item</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52%">Description</th>
+          <th class="num" style="width:12%">Qty / Hrs</th>
+          <th class="num" style="width:16%">Rate ($)</th>
+          <th class="num" style="width:16%">Amount</th>
+          <th class="del-col" style="width:4%"></th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr>
+          <td><strong contenteditable="true">50-Gal Commercial Hot Water Tank</strong><span class="item-sub" contenteditable="true">Supply new tank &amp; haul away old unit</span></td>
+          <td class="num" contenteditable="true" data-qty>1</td>
+          <td class="num" contenteditable="true" data-rate>795.00</td>
+          <td class="num" data-amt>$795.00</td>
+          <td class="del-col"><button type="button" class="del-btn" title="Remove">&times;</button></td>
+        </tr>
+        <tr>
+          <td><strong contenteditable="true">Licensed Trade Labor</strong><span class="item-sub" contenteditable="true">Installation, drain-down, purge &amp; pressure test</span></td>
+          <td class="num" contenteditable="true" data-qty>3</td>
+          <td class="num" contenteditable="true" data-rate>130.00</td>
+          <td class="num" data-amt>$390.00</td>
+          <td class="del-col"><button type="button" class="del-btn" title="Remove">&times;</button></td>
+        </tr>
+        <tr>
+          <td><strong contenteditable="true">Copper Fittings, 3/4" Ball Valve &amp; Flex Lines</strong><span class="item-sub" contenteditable="true">Dielectric unions, solder, flux &amp; expansion check</span></td>
+          <td class="num" contenteditable="true" data-qty>1</td>
+          <td class="num" contenteditable="true" data-rate>135.00</td>
+          <td class="num" data-amt>$135.00</td>
+          <td class="del-col"><button type="button" class="del-btn" title="Remove">&times;</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div class="trow"><span>Subtotal</span><strong id="sub">$1,320.00</strong></div>
+      <div class="trow">
+        <span>Tax (<input type="number" step="0.1" min="0" max="30" value="5" id="tax-pct" class="tax-in" aria-label="Tax percent" />% GST/HST/Sales Tax)</span>
+        <span id="tax">$66.00</span>
+      </div>
+      <div class="trow grand"><span>Total Due</span><span id="tot">$1,386.00</span></div>
+    </div>
+
+    <div class="notes">
+      <div>
+        <div class="lbl">Warranty &amp; Terms</div>
+        <div contenteditable="true">All workmanship is backed by our 1-year labor warranty. Manufacturer warranty applies to all supplied equipment. Thank you for your business!</div>
+      </div>
+      <div>
+        <div class="lbl">Payment Methods</div>
+        <div contenteditable="true">Pay online by Credit Card / Apple Pay via Stripe link, e-Transfer to billing@yourtradecompany.com, or cheque payable to company name above.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-cta">
+    <div>
+      <strong style="font-size:17px;display:block;margin-bottom:4px">Tired of editing invoices by hand at night?</strong>
+      <span style="font-size:14px;color:rgba(247,246,242,.78)">Speak a 20-second voice note from your truck and TradeScribes builds this invoice + Stripe link automatically.</span>
+    </div>
+    <a href="https://www.tradescribes.com/" class="btn btn-g">Start 7-Day Free Trial (No Card) &rarr;</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tbody = document.getElementById('rows');
+  var taxEl = document.getElementById('tax-pct');
+  function num(s){ var n = parseFloat(String(s||'').replace(/[^0-9.\-]/g,'')); return isFinite(n) ? n : 0; }
+  function money(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function recalc(){
+    var sub = 0;
+    tbody.querySelectorAll('tr').forEach(function(tr){
+      var q = num(tr.querySelector('[data-qty]')?.textContent);
+      var r = num(tr.querySelector('[data-rate]')?.textContent);
+      var a = q * r;
+      sub += a;
+      var am = tr.querySelector('[data-amt]');
+      if(am) am.textContent = money(a);
+    });
+    var rate = Math.max(0, num(taxEl.value)) / 100;
+    var tx = Math.round(sub * rate * 100) / 100;
+    document.getElementById('sub').textContent = money(sub);
+    document.getElementById('tax').textContent = money(tx);
+    document.getElementById('tot').textContent = money(sub + tx);
+  }
+  tbody.addEventListener('input', recalc);
+  taxEl.addEventListener('input', recalc);
+  tbody.addEventListener('click', function(e){
+    if(e.target.classList.contains('del-btn')){ e.target.closest('tr')?.remove(); recalc(); }
+  });
+  document.getElementById('add-row').addEventListener('click', function(){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong contenteditable="true">Additional Labor / Materials</strong><span class="item-sub" contenteditable="true">Describe work or part</span></td><td class="num" contenteditable="true" data-qty>1</td><td class="num" contenteditable="true" data-rate>100.00</td><td class="num" data-amt>$100.00</td><td class="del-col"><button type="button" class="del-btn" title="Remove">&times;</button></td>';
+    tbody.appendChild(tr);
+    recalc();
+  });
+  try{ document.getElementById('inv-date').textContent = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }catch(e){}
+  recalc();
+})();
+</script>
+</body>
+</html>
