@@ -27,9 +27,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/marketing.css" />
-<script type="module" crossorigin src="/assets/index-DvK3ykwq.js"></script>
-<link rel="stylesheet" crossorigin href="/assets/index-BiKMcGoC.css" />
-<script>(function(){try{var p=new URLSearchParams(location.search),app=p.has('claim')||p.has('checkout')||p.has('session_id')||p.get('app')==='1',r=p.get('ref');if(r)try{localStorage.setItem('tradescribe_ref',r)}catch(e){}var raw=null,ok=false;try{raw=localStorage.getItem('tradescribe_account')}catch(e){}if(raw)try{var a=JSON.parse(raw);ok=!!(a&&a.stripeCustomerId&&a.refSlug)}catch(e){}document.documentElement.classList.add(app||ok?'ts-mode-app':'ts-mode-marketing')}catch(e){document.documentElement.classList.add('ts-mode-marketing')}})();</script>
+<script>(function(){try{var p=new URLSearchParams(location.search),app=p.has('claim')||p.has('checkout')||p.has('session_id')||p.get('app')==='1',r=p.get('ref');if(r)try{localStorage.setItem('tradescribe_ref',r)}catch(e){}var raw=null,ok=false;try{raw=localStorage.getItem('tradescribe_account')}catch(e){}if(raw)try{var a=JSON.parse(raw);ok=!!(a&&a.stripeCustomerId&&a.refSlug)}catch(e){}var isApp=app||ok;document.documentElement.classList.add(isApp?'ts-mode-app':'ts-mode-marketing');if(isApp){var l=document.createElement('link');l.rel='stylesheet';l.crossOrigin='';l.href='/assets/index-BiKMcGoC.css';document.head.appendChild(l);var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='/assets/index-DvK3ykwq.js';document.head.appendChild(s);}}catch(e){document.documentElement.classList.add('ts-mode-marketing')}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "TradeScribes", "url": "https://www.tradescribes.com/", "logo": "https://www.tradescribes.com/apple-touch-icon.png", "email": "hello@tradescribes.com", "areaServed": ["CA", "US", "GB"]}, {"@type": "SoftwareApplication", "name": "TradeScribes", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, iOS Safari, Android Chrome", "url": "https://www.tradescribes.com/", "description": "Voice invoicing for plumbers, electricians, HVAC and contractors. Turn truck voice notes into itemized quotes, contracts, and Stripe links. 7-day trial.", "offers": [{"@type": "Offer", "name": "Starter Plan (LAUNCH30)", "price": "5.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Professional Plan (LAUNCH30)", "price": "10.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Business / Team Plan (LAUNCH30)", "price": "25.00", "priceCurrency": "USD"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to download an app from the App Store or Google Play?", "acceptedAnswer": {"@type": "Answer", "text": "No bulky download required. TradeScribes runs directly in Safari on iPhone, Chrome on Android, tablets, and desktops. You can add it to your phone's home screen in two taps (Share → Add to Home Screen) so it opens full-screen like a native app."}}, {"@type": "Question", "name": "What if the voice note gets a part name or price wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing is ever sent automatically without your approval. After TradeScribes transcribes your voice note into line items, labor, and taxes, you review and edit any word, quantity, or price in seconds before tapping Send."}}, {"@type": "Question", "name": "Is my business data and voice recording secure and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your connection is encrypted over HTTPS, payments are processed securely by Stripe (TradeScribes never stores your card details), and your voice recordings are used solely to generate your documents—never sold to third parties. See our Privacy Policy for full details."}}, {"@type": "Question", "name": "Does TradeScribes connect to QuickBooks or Xero?", "acceptedAnswer": {"@type": "Answer", "text": "Right now you can export clean itemized PDFs and invoice records for your bookkeeper, QuickBooks, or Xero. Direct two-way QuickBooks and Xero sync is on our roadmap—let us know if you want early access."}}, {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Under 5 minutes. Enter your business name, default tax rate (Canadian GST/PST/HST, US state sales tax, or UK VAT), and optional Stripe link, and you can send your first invoice right away."}}, {"@type": "Question", "name": "What trades are supported?", "acceptedAnswer": {"@type": "Answer", "text": "TradeScribes works for plumbing, electrical, HVAC, roofing, carpentry, landscaping, painting, handyman services, mechanical trades, and general contracting."}}, {"@type": "Question", "name": "Does it support Canadian GST/HST and US state sales taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can configure Canadian GST/PST/HST, US state and local sales taxes, or UK VAT so totals calculate cleanly on every quote and invoice."}}, {"@type": "Question", "name": "Can I cancel my 7-day trial or subscription anytime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Start your 7-day free trial with just your email—no credit card required upfront. After 7 days, add a card via Stripe to keep full access (with 30% off using code LAUNCH30), or stop with zero charges. Paid plans are also covered by our 30-day money-back guarantee."}}]}]}</script>
 </head>
 <body>
@@ -112,7 +110,7 @@
         <span class="ts-ex-tag">Example Job Note &amp; Invoice</span>
         <span style="font-size:12px;color:var(--stone)">Interactive sample data</span>
       </div>
-      <div class="ts-dtabs" role="tablist" aria-label="Select example trade">
+      <div class="ts-dtabs" role="group" aria-label="Select example trade">
         <button type="button" class="ts-dtab ts-on" data-preset="plumbing">Plumbing</button>
         <button type="button" class="ts-dtab" data-preset="electrical">Electrical</button>
         <button type="button" class="ts-dtab" data-preset="hvac">HVAC</button>
@@ -136,7 +134,7 @@
       </div>
       <div class="ts-outbar">
         <span class="ts-ex-tag">Example Output</span>
-        <div class="ts-docsw" role="tablist" aria-label="Example document type">
+        <div class="ts-docsw" role="group" aria-label="Example document type">
           <button type="button" class="ts-docb ts-on" data-doctype="invoice">Invoice</button>
           <button type="button" class="ts-docb" data-doctype="quote">Quote</button>
           <button type="button" class="ts-docb" data-doctype="contract">Contract</button>
@@ -325,7 +323,7 @@
           <input type="email" id="ts-lead-email" required placeholder="you@yourtradecompany.com" autocomplete="email" />
         </div>
         <div class="ts-field">
-          <label for="ts-lead-phone">Mobile Phone (optional, for SMS demo)</label>
+          <label for="ts-lead-phone">Mobile Phone (optional &mdash; for personal demo follow-up)</label>
           <input type="tel" id="ts-lead-phone" placeholder="+1 (555) 234-5678" autocomplete="tel" />
         </div>
         <button type="submit" class="ts-btn ts-btn-w ts-btn-lg" id="ts-lead-btn">Send My Free Template &amp; Demo</button>
@@ -476,7 +474,7 @@
         <p style="font-size:14.5px;color:var(--stone);margin-top:10px;max-width:310px">Voice invoicing for plumbers, electricians, HVAC technicians, roofers, and contractors.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3>Product</h3>
         <ul class="ts-flist">
           <li><a href="#demo" class="ts-flk">Watch Demo</a></li>
           <li><a href="#how-it-works" class="ts-flk">How It Works</a></li>
@@ -486,7 +484,7 @@
         </ul>
       </div>
       <div>
-        <h4>By Trade</h4>
+        <h3>By Trade</h3>
         <ul class="ts-flist">
           <li><a href="/plumbers/" class="ts-flk">Plumbers</a></li>
           <li><a href="/electricians/" class="ts-flk">Electricians</a></li>
@@ -496,7 +494,7 @@
         </ul>
       </div>
       <div>
-        <h4>Support &amp; Legal</h4>
+        <h3>Support &amp; Legal</h3>
         <ul class="ts-flist">
           <li><a href="mailto:hello@tradescribes.com" class="ts-flk">hello@tradescribes.com</a></li>
           <li><a href="/privacy/" class="ts-flk">Privacy Policy</a></li>
