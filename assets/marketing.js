@@ -1,9 +1,8 @@
 /* ==========================================================================
    TRADESCRIBES — CONVERSION, TRACKING, DEMO, MODAL & GALLERY ENGINE
    Reads all editable content from window.TRADESCRIBES_CONFIG (site-config.js).
+   Firebase Auth SDK is lazy-loaded only when the auth modal opens / Google clicked.
    ========================================================================== */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 
 const CFG = window.TRADESCRIBES_CONFIG;
 if (!CFG) throw new Error("site-config.js must load before marketing.js");
@@ -708,18 +707,32 @@ $("ts-lead-form")?.addEventListener("submit", async (e) => {
 });
 
 /* --------------------------------------------------------------------------
-   7. AUTH MODAL, FIREBASE GOOGLE SIGN-IN & STRIPE CHECKOUT (100% PRESERVED)
+   7. AUTH MODAL, LAZY FIREBASE GOOGLE SIGN-IN & STRIPE CHECKOUT (100% PRESERVED)
    -------------------------------------------------------------------------- */
-const fbApp = initializeApp({
-  apiKey: "AIzaSyBCDXKN9_Aco_OyGniee9EnloE71ROCV0s",
-  authDomain: "tradescribes.firebaseapp.com",
-  projectId: "tradescribes",
-  storageBucket: "tradescribes.firebasestorage.app",
-  messagingSenderId: "65617962237",
-  appId: "1:65617962237:web:f207bb4c9ef30922d7ca94"
-});
-const fbAuth = getAuth(fbApp);
-const fbProvider = new GoogleAuthProvider();
+let fbPromise = null;
+function loadFirebaseAuth() {
+  if (!fbPromise) {
+    fbPromise = Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js")
+    ]).then(([appMod, authMod]) => {
+      const fbApp = appMod.initializeApp({
+        apiKey: "AIzaSyBCDXKN9_Aco_OyGniee9EnloE71ROCV0s",
+        authDomain: "tradescribes.firebaseapp.com",
+        projectId: "tradescribes",
+        storageBucket: "tradescribes.firebasestorage.app",
+        messagingSenderId: "65617962237",
+        appId: "1:65617962237:web:f207bb4c9ef30922d7ca94"
+      });
+      return {
+        fbAuth: authMod.getAuth(fbApp),
+        fbProvider: new authMod.GoogleAuthProvider(),
+        signInWithPopup: authMod.signInWithPopup
+      };
+    });
+  }
+  return fbPromise;
+}
 
 const amod = $("ts-amod");
 const mst = $("ts-mst");
@@ -791,6 +804,8 @@ function openMod(m, p) {
   }
   amod?.classList.add("ts-open");
   $("ts-mstick")?.classList.remove("ts-show");
+  // Warm up Firebase SDK in background while user looks at modal so Google popup opens instantly
+  loadFirebaseAuth().catch(() => {});
 }
 
 document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
@@ -905,6 +920,7 @@ gbtn?.addEventListener("click", async () => {
   setStat("", "");
   gbtn.disabled = true;
   try {
+    const { fbAuth, fbProvider, signInWithPopup } = await loadFirebaseAuth();
     const res = await signInWithPopup(fbAuth, fbProvider);
     const em = (res.user && res.user.email || "").trim();
     const nm = (res.user && res.user.displayName || "").trim();
