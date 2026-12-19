@@ -10,8 +10,8 @@ html.ts-mode-app #ts-marketing-root{display:none!important}
   --alabaster-alt:#F1EFE9;
   --paper:#FFFFFF;
   --ink:#141414;
-  --stone:#64625E;
-  --stone-light:#7C7974;
+  --stone:#595753;
+  --stone-light:#595753;
   --brg:#1B4332;
   --brg-hover:#143326;
   --brg-soft:#EBF2EE;
@@ -200,7 +200,7 @@ body.ts-static-page{
 /* Interactive Example Voice-to-Invoice Card */
 .ts-shell{
   background:var(--paper);border:1px solid var(--border);border-radius:18px;
-  padding:20px;box-shadow:var(--shadow-md);
+  padding:20px;box-shadow:var(--shadow-md);min-height:540px;
 }
 .ts-shell-top{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -214,7 +214,7 @@ body.ts-static-page{
 }
 .ts-dtabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .ts-dtab{
-  min-height:36px;padding:6px 12px;border-radius:9999px;font-size:12.5px;font-weight:700;
+  min-height:44px;padding:6px 14px;border-radius:9999px;font-size:12.5px;font-weight:700;
   color:var(--stone);background:var(--alabaster);border:1px solid var(--border)!important;
 }
 .ts-dtab.ts-on{background:var(--ink)!important;border-color:var(--ink)!important;color:#FFF!important}
@@ -228,8 +228,8 @@ body.ts-static-page{
 .ts-vbadge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink)}
 .ts-mic{width:24px;height:24px;border-radius:6px;background:var(--brg-soft);color:var(--brg);display:inline-flex;align-items:center;justify-content:center}
 .ts-rep{
-  font-size:12px;font-weight:700;color:var(--ink);padding:5px 10px;border-radius:6px;
-  background:var(--paper);border:1px solid var(--border)!important;min-height:34px;
+  font-size:12px;font-weight:700;color:var(--ink);padding:6px 12px;border-radius:6px;
+  background:var(--paper);border:1px solid var(--border)!important;min-height:44px;
 }
 .ts-tr{
   background:var(--paper);border:1px solid var(--border);border-radius:8px;
@@ -243,7 +243,7 @@ body.ts-static-page{
 .ts-trygo{min-height:44px;padding:0 14px;border-radius:8px;background:var(--brg)!important;color:#FFF!important;font-size:13px;font-weight:700}
 .ts-outbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}
 .ts-docsw{display:inline-flex;gap:3px;background:var(--alabaster);border:1px solid var(--border);border-radius:9999px;padding:3px}
-.ts-docb{padding:5px 11px;border-radius:9999px;font-size:12px;font-weight:700;color:var(--stone);min-height:32px}
+.ts-docb{padding:6px 12px;border-radius:9999px;font-size:12px;font-weight:700;color:var(--stone);min-height:44px}
 .ts-docb.ts-on{background:var(--ink)!important;color:#FFF!important}
 .ts-inv{
   background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:16px;
@@ -258,7 +258,7 @@ body.ts-static-page{
   display:inline-flex;align-items:center;gap:5px;background:var(--brg);color:#FFF;
   padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
 }
-.ts-irows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ts-irows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;min-height:156px}
 .ts-irow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:13.5px}
 .ts-isub{font-size:11.5px;color:var(--stone);display:block}
 .ts-itots{border-top:1px solid var(--border);padding-top:9px;display:flex;flex-direction:column;gap:4px}
@@ -535,7 +535,7 @@ body.ts-static-page{
 .ts-pctrl{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
 .ts-seg{display:inline-flex;gap:4px;background:var(--paper);border:1px solid var(--border-strong);border-radius:9999px;padding:4px}
 .ts-tbtn,.ts-cbtn{
-  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;
   border-radius:9999px;font-size:14px;font-weight:700;color:var(--stone);
 }
 .ts-tbtn.ts-on{background:var(--ink)!important;color:#FFF!important}
@@ -624,7 +624,7 @@ body.ts-static-page{
 .ts-fcta .ts-trial-note{color:rgba(247,246,242,.74)}
 .ts-foot{background:var(--alabaster);border-top:1px solid var(--border);padding:52px 0 36px}
 .ts-fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
-.ts-foot h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;color:var(--ink)}
+.ts-foot h3,.ts-foot h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;color:var(--ink)}
 .ts-flist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .ts-flk{font-size:14.5px;color:var(--stone);display:inline-flex;align-items:center;min-height:32px}
 .ts-flk:hover{color:var(--brg)}

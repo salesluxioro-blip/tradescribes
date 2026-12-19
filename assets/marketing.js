@@ -183,7 +183,7 @@ function hydrateDemoVideo() {
   }
   const poster = dv.poster ? `<img class="ts-vid-poster" src="${esc(dv.poster)}" alt="${esc(dv.title || "TradeScribes product demo")}" width="1200" height="675" loading="lazy" />` : "";
   box.innerHTML = `${poster}
-    <button type="button" class="ts-vid-play" id="ts-vid-trigger" aria-label="Play product demo video">
+    <button type="button" class="ts-vid-play" id="ts-vid-trigger">
       <span class="ts-play-circle" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
       <span class="ts-vid-dur">Watch Real App Demo${dv.duration ? " &middot; " + esc(dv.duration) : ""}</span>
     </button>`;
