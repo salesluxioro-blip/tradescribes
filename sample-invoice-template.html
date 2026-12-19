@@ -214,6 +214,44 @@
     recalc();
   });
   try{ document.getElementById('inv-date').textContent = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }catch(e){}
+
+  // Hydrate custom invoice items passed from TradeScribes homepage ("Try Your Own Note")
+  try {
+    var hash = location.hash || "";
+    var m = hash.match(/data=([^&]+)/);
+    if (m && m[1]) {
+      var data = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      function escH(s){ return String(s||'').replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+      if (data.docNum) {
+        var metaSpans = document.querySelectorAll('.meta-grid span');
+        if (metaSpans[1]) metaSpans[1].textContent = 'INV-' + String(data.docNum).replace(/^INV-/i, '');
+      }
+      var boxes = document.querySelectorAll('.bill-grid .box');
+      if (boxes[0] && data.client) {
+        boxes[0].innerHTML = '<strong>' + escH(data.client) + '</strong><br />Client Address &middot; client@email.com';
+      }
+      if (boxes[1] && (data.title || data.scope)) {
+        boxes[1].innerHTML = '<strong>' + escH(data.title || 'Service Job') + '</strong><br />' + escH(data.scope || '');
+      }
+      if (Array.isArray(data.items) && data.items.length) {
+        tbody.innerHTML = data.items.map(function(it){
+          var q = isFinite(Number(it.qty)) ? Number(it.qty) : 1;
+          var r = isFinite(Number(it.rate)) ? Number(it.rate) : 0;
+          return '<tr>' +
+            '<td><strong contenteditable="true">' + escH(it.n || 'Service Item') + '</strong><span class="item-sub" contenteditable="true">' + escH(it.s || '') + '</span></td>' +
+            '<td class="num" contenteditable="true" data-qty>' + q + '</td>' +
+            '<td class="num" contenteditable="true" data-rate>' + r.toFixed(2) + '</td>' +
+            '<td class="num" data-amt>$' + (q * r).toFixed(2) + '</td>' +
+            '<td class="del-col"><button type="button" class="del-btn" title="Remove">&times;</button></td>' +
+          '</tr>';
+        }).join('');
+      }
+      if (typeof data.taxRate === 'number' && isFinite(data.taxRate)) {
+        taxEl.value = String(data.taxRate);
+      }
+    }
+  } catch (e) {}
+
   recalc();
 })();
 </script>
